@@ -1,0 +1,61 @@
+name: Lingarr
+version: "1.5.0"
+slug: lingarr
+description: >-
+  Traduz legendas automaticamente para Sonarr e Radarr: extrai a legenda
+  embutida no video, traduz com um modelo de IA (ex.: Ollama na rede local) e
+  salva o .srt traduzido ao lado do arquivo.
+url: https://github.com/lingarr-translate/lingarr
+arch:
+  - amd64
+  - aarch64
+init: false
+startup: application
+boot: auto
+
+# Os caminhos de midia vem do Sonarr/Radarr (ex.: /media/series/...); montando
+# a midia do Home Assistant no mesmo /media, o Lingarr encontra os arquivos sem
+# precisar de mapeamento de caminhos.
+map:
+  - media:rw
+
+ports:
+  # Porta publicada no host. Com `null`, a interface so responde na rede
+  # interna dos add-ons, em http://08ac8ee6-lingarr:9876 (remova tambem
+  # `webui` e `watchdog`, que dependem da porta).
+  9876/tcp: 9876
+ports_description:
+  9876/tcp: Interface web (HTTP)
+
+webui: http://[HOST]:[PORT:9876]/
+watchdog: tcp://[HOST]:[PORT:9876]
+
+# sonarr_* / radarr_*: endereco interno e chave de API (Settings > General).
+#   Vazios, a integracao fica para ser configurada na interface do Lingarr.
+# ollama_endpoint / ollama_model: servico "localai" (API compativel com OpenAI)
+#   usado para traduzir. Com o endpoint vazio, os servicos de traducao sao
+#   configurados na interface; preenchido, a lista de servicos e recriada a
+#   cada inicio (o Ollama como principal).
+# fallback_google: adiciona o Google Translate como reserva quando o Ollama
+#   falha (ex.: PC desligado).
+# source_language / target_language: codigos de idioma (ex.: en, pt-BR).
+options:
+  sonarr_url: http://a0d7b954-sonarr:8989
+  sonarr_api_key: ""
+  radarr_url: http://a0d7b954-radarr:7878
+  radarr_api_key: ""
+  ollama_endpoint: ""
+  ollama_model: ""
+  fallback_google: false
+  source_language: en
+  target_language: pt-BR
+schema:
+  sonarr_url: url?
+  sonarr_api_key: password?
+  radarr_url: url?
+  radarr_api_key: password?
+  ollama_endpoint: url?
+  ollama_model: str?
+  fallback_google: bool
+  source_language: match(^[a-z]{2,3}(-[A-Za-z]{2,4})?$)
+  target_language: match(^[a-z]{2,3}(-[A-Za-z]{2,4})?$)

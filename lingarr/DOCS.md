@@ -1,0 +1,53 @@
+# Lingarr
+
+Empacota o [Lingarr](https://github.com/lingarr-translate/lingarr) — tradutor
+automático de legendas integrado ao Sonarr e ao Radarr — como add-on, a partir
+da imagem oficial `ghcr.io/lingarr-translate/lingarr`.
+
+O Lingarr só orquestra: lê a legenda que já existe no arquivo (externa ou
+embutida no vídeo), manda o texto para um serviço de tradução e grava o
+`.srt` traduzido ao lado do vídeo, onde o Bazarr e o Jellyfin o encontram. O
+trabalho pesado fica no serviço de tradução — por exemplo um Ollama em outro PC
+da rede —, não no host do Home Assistant.
+
+Não há transcrição de áudio: um vídeo sem nenhuma legenda não é traduzido.
+
+## Onde ficam os dados
+
+Tudo no volume persistente `/data` do add-on, incluído nos backups do Home
+Assistant:
+
+| Caminho | Conteúdo |
+| --- | --- |
+| `/data/lingarr.db` | Banco SQLite (configurações, mídia sincronizada, histórico) |
+| `/data/Hangfire.db` | Fila de jobs |
+| `/data/keys` | Chaves de criptografia das credenciais salvas |
+| `/data/ffmpeg` | ffmpeg/ffprobe baixados pelo Lingarr para extrair legendas embutidas |
+
+## Mídia
+
+A pasta de mídia do Home Assistant é montada em `/media`, o mesmo caminho que o
+Sonarr e o Radarr informam; por isso não é preciso configurar mapeamento de
+caminhos.
+
+## Opções
+
+| Opção | Para que serve |
+| --- | --- |
+| `sonarr_url` / `sonarr_api_key` | Endereço interno e chave de API do Sonarr (Settings → General). Vazios, a integração é configurada na interface. |
+| `radarr_url` / `radarr_api_key` | O mesmo para o Radarr. |
+| `ollama_endpoint` | Endpoint de chat compatível com OpenAI, ex.: `http://192.168.31.219:11434/v1/chat/completions`. Preenchido, a lista de serviços de tradução é recriada a cada início com o Ollama (`localai`) como principal e a tradução em lotes ligada; vazio, os serviços são configurados na interface. |
+| `ollama_model` | Modelo do Ollama usado na tradução (ex.: `qwen3.5:4b`, `translategemma:4b`). |
+| `fallback_google` | Adiciona o Google Translate como reserva, usado quando o Ollama falha (ex.: PC desligado). |
+| `source_language` | Idioma da legenda de origem (padrão `en`). |
+| `target_language` | Idioma de destino (padrão `pt-BR`). |
+
+## Primeiro uso
+
+1. Preencha as chaves do Sonarr e do Radarr e o Ollama, e inicie o add-on.
+2. Abra `http://<host>:9876`.
+3. Em **Settings → Subtitle**, ligue **Extract embedded subtitles** para que o
+   Lingarr use as legendas embutidas (na primeira vez ele baixa o ffmpeg,
+   cerca de 220 MB). Legendas de imagem (PGS) não são extraídas.
+4. Em **Settings → Automation**, ligue a automação e escolha o horário, de
+   preferência quando o PC do Ollama estiver ocioso.

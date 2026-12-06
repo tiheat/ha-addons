@@ -32,6 +32,10 @@ export_if_set() {
 
 mkdir -p /data/keys /data/ffmpeg
 
+export MAX_CONCURRENT_JOBS="$(option concurrent_jobs)"
+MAX_CONCURRENT_JOBS="${MAX_CONCURRENT_JOBS:-2}"
+echo "[lingarr] concurrent jobs: $MAX_CONCURRENT_JOBS"
+
 export_if_set SONARR_URL sonarr_url
 export_if_set SONARR_API_KEY sonarr_api_key
 export_if_set RADARR_URL radarr_url

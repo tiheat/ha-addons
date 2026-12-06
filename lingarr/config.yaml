@@ -1,5 +1,5 @@
 name: Lingarr
-version: "1.5.0-1"
+version: "1.5.0-2"
 slug: lingarr
 description: >-
   Traduz legendas automaticamente para Sonarr e Radarr: extrai a legenda
@@ -41,6 +41,9 @@ watchdog: tcp://[HOST]:[PORT:9876]
 # batch_translation: traduz em lotes (mais rapido, mas modelos pequenos as vezes
 #   quebram o JSON do lote e o episodio falha). Desligado, traduz uma fala por
 #   vez com contexto.
+# concurrent_jobs: trabalhos simultaneos do Lingarr. Com 1, a varredura da
+#   automacao (que extrai legendas arquivo por arquivo) ocupa a unica vaga e as
+#   traducoes so comecam quando ela termina.
 # source_language / target_language: codigos de idioma (ex.: en, pt-BR).
 options:
   sonarr_url: http://a0d7b954-sonarr:8989
@@ -51,6 +54,7 @@ options:
   ollama_model: ""
   fallback_google: false
   batch_translation: false
+  concurrent_jobs: 2
   source_language: en
   target_language: pt-BR
 schema:
@@ -62,5 +66,6 @@ schema:
   ollama_model: str?
   fallback_google: bool
   batch_translation: bool
+  concurrent_jobs: int(1,4)
   source_language: match(^[a-z]{2,3}(-[A-Za-z]{2,4})?$)
   target_language: match(^[a-z]{2,3}(-[A-Za-z]{2,4})?$)

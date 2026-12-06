@@ -7,8 +7,14 @@ como "sem pt-BR" e o Lingarr gasta GPU traduzindo do inglês uma legenda que já
 existe.
 
 O Tagarr reescreve só o cabeçalho do MKV com o `mkvpropedit` (segundos, sem
-remux nem recodificar) e marca como `pt-BR` as faixas em português genérico
-quando há evidência clara de que são brasileiras:
+remux nem recodificar): marca como `pt-BR` as faixas em português genérico e
+acrescenta "(Brasil)" ao nome delas quando há evidência clara de que são
+brasileiras. O nome é necessário porque o `ffprobe` usado pelo Bazarr ignora o
+campo de idioma `pt-BR` do Matroska e só enxerga `por`; Bazarr e Lingarr
+reconhecem o pt-BR pelo nome da faixa (Brasil, Brazil). Faixas que já estão como
+`pt-BR` mas sem "Brasil" no nome também ganham o "(Brasil)".
+
+As regras para considerar uma faixa genérica como brasileira:
 
 1. o nome da faixa indica Brasil (`Brasil`, `Brazil`, `PT-BR`, `pob`); ou
 2. é uma legenda da Crunchyroll, que só distribui português do Brasil; ou

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+- Acrescenta "(Brasil)" ao nome das faixas marcadas como pt-BR: o ffprobe do
+  Bazarr ignora o idioma BCP47 do Matroska, e Bazarr e Lingarr reconhecem pt-BR
+  pelo nome da faixa. Faixas ja `pt-BR` sem "Brasil" no nome tambem sao ajustadas.
+
 ## 0.1.0
 - Primeira versao: webhook do Sonarr/Radarr e varredura manual que marcam como
   `pt-BR` (mkvpropedit, sem remux) as faixas em portugues generico com evidencia

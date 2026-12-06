@@ -45,13 +45,17 @@ ENDPOINT=$(option ollama_endpoint)
 if [ -n "$ENDPOINT" ]; then
   export LOCAL_AI_ENDPOINT="$ENDPOINT"
   export_if_set LOCAL_AI_MODEL ollama_model
-  export USE_BATCH_TRANSLATION=true
+  if [ "$(option batch_translation)" = "true" ]; then
+    export USE_BATCH_TRANSLATION=true
+  else
+    export USE_BATCH_TRANSLATION=false
+  fi
   if [ "$(option fallback_google)" = "true" ]; then
     export SERVICE_TYPE='["localai","google"]'
   else
     export SERVICE_TYPE='["localai"]'
   fi
-  echo "[lingarr] translation services: $SERVICE_TYPE (model: ${LOCAL_AI_MODEL:-unset})"
+  echo "[lingarr] translation services: $SERVICE_TYPE (model: ${LOCAL_AI_MODEL:-unset}, batch: $USE_BATCH_TRANSLATION)"
 fi
 
 cd /app

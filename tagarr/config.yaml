@@ -1,0 +1,47 @@
+name: Tagarr
+version: "0.1.0"
+slug: tagarr
+description: >-
+  Corrige a etiqueta de idioma de legendas e audios em portugues do Brasil
+  marcados como portugues generico em MKVs, por webhook do Sonarr/Radarr, para
+  que Bazarr, Lingarr e Jellyfin os reconhecam como pt-BR.
+url: https://github.com/tiheat/ha-addons/tree/main/tagarr
+arch:
+  - amd64
+  - aarch64
+init: false
+startup: application
+boot: auto
+
+# Os caminhos de midia vem do Sonarr/Radarr (ex.: /media/series/...); montando
+# a midia do Home Assistant no mesmo /media, os arquivos sao encontrados sem
+# mapeamento de caminhos. O mkvpropedit edita o cabecalho no lugar.
+map:
+  - media:rw
+
+# Sem porta publicada: o Sonarr e o Radarr chamam o webhook pela rede interna dos
+# add-ons, em http://08ac8ee6-tagarr:8787/webhook.
+ports:
+  8787/tcp: null
+ports_description:
+  8787/tcp: Webhook (Sonarr/Radarr) e varredura manual
+
+# bazarr_url / bazarr_api_key: depois de corrigir um arquivo vindo do webhook,
+#   pede ao Bazarr para reler o disco da serie/filme. Vazio, nao avisa.
+# scan_on_start / scan_paths: varre essas pastas a cada inicio (util uma vez,
+#   para corrigir a biblioteca existente).
+# dry_run: so registra no log o que seria alterado.
+options:
+  bazarr_url: http://a0d7b954-bazarr:6767
+  bazarr_api_key: ""
+  scan_on_start: false
+  scan_paths:
+    - /media
+  dry_run: false
+schema:
+  bazarr_url: url?
+  bazarr_api_key: password?
+  scan_on_start: bool
+  scan_paths:
+    - str
+  dry_run: bool

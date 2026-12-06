@@ -10,6 +10,7 @@ Custom Home Assistant add-ons, previously kept as local add-ons in `/addons`.
 | Authelia (SSO com passkey) | [`authelia`](authelia) | [authelia/authelia](https://github.com/authelia/authelia) |
 | Yamtrack (rastreador de mídia) | [`yamtrack`](yamtrack) | [FuzzyGrim/Yamtrack](https://github.com/FuzzyGrim/Yamtrack) |
 | Lingarr (tradução de legendas) | [`lingarr`](lingarr) | [lingarr-translate/lingarr](https://github.com/lingarr-translate/lingarr) |
+| Tagarr (etiqueta pt-BR em MKVs) | [`tagarr`](tagarr) | [MKVToolNix](https://mkvtoolnix.download) |
 | Claude Code (Remote Control, modo controlado) | [`claude-code`](claude-code) | [code.claude.com](https://code.claude.com/docs) |
 
 ## Installation

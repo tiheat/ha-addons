@@ -14,8 +14,7 @@ ENV TZ=America/Bahia \
     SQLITE_DB_PATH=/data/lingarr.db \
     DB_HANGFIRE_SQLITE_PATH=/data/Hangfire.db \
     ENCRYPTION_KEYS=/data/keys \
-    FFMPEG_PATH=/data/ffmpeg \
-    MAX_CONCURRENT_JOBS=1
+    FFMPEG_PATH=/data/ffmpeg
 
 COPY run.sh /run.sh
 RUN chmod +x /run.sh

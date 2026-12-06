@@ -39,6 +39,7 @@ caminhos.
 | `ollama_endpoint` | Endpoint de chat compatível com OpenAI, ex.: `http://192.168.31.219:11434/v1/chat/completions`. Preenchido, a lista de serviços de tradução é recriada a cada início com o Ollama (`localai`) como principal; vazio, os serviços são configurados na interface. |
 | `ollama_model` | Modelo do Ollama usado na tradução (ex.: `qwen3.5:4b`, `translategemma:4b`). |
 | `batch_translation` | Traduz em lotes de falas (JSON). Mais rápido, mas modelos pequenos às vezes devolvem o lote quebrado e o episódio falha; desligado (padrão), traduz uma fala por vez com 2 falas de contexto antes e depois. |
+| `concurrent_jobs` | Quantos trabalhos o Lingarr roda ao mesmo tempo (1 a 4, padrão 2). Com 1, a varredura da automação, que extrai as legendas arquivo por arquivo, ocupa a única vaga e as traduções esperam ela terminar. Os pedidos ao serviço de tradução continuam um por vez se ele tiver fila própria. |
 | `fallback_google` | Adiciona o Google Translate como reserva, usado quando o Ollama falha (ex.: PC desligado). |
 | `source_language` | Idioma da legenda de origem (padrão `en`). |
 | `target_language` | Idioma de destino (padrão `pt-BR`). |

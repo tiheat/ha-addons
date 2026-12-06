@@ -1,5 +1,5 @@
 name: Lingarr
-version: "1.5.0"
+version: "1.5.0-1"
 slug: lingarr
 description: >-
   Traduz legendas automaticamente para Sonarr e Radarr: extrai a legenda
@@ -38,6 +38,9 @@ watchdog: tcp://[HOST]:[PORT:9876]
 #   cada inicio (o Ollama como principal).
 # fallback_google: adiciona o Google Translate como reserva quando o Ollama
 #   falha (ex.: PC desligado).
+# batch_translation: traduz em lotes (mais rapido, mas modelos pequenos as vezes
+#   quebram o JSON do lote e o episodio falha). Desligado, traduz uma fala por
+#   vez com contexto.
 # source_language / target_language: codigos de idioma (ex.: en, pt-BR).
 options:
   sonarr_url: http://a0d7b954-sonarr:8989
@@ -47,6 +50,7 @@ options:
   ollama_endpoint: ""
   ollama_model: ""
   fallback_google: false
+  batch_translation: false
   source_language: en
   target_language: pt-BR
 schema:
@@ -57,5 +61,6 @@ schema:
   ollama_endpoint: url?
   ollama_model: str?
   fallback_google: bool
+  batch_translation: bool
   source_language: match(^[a-z]{2,3}(-[A-Za-z]{2,4})?$)
   target_language: match(^[a-z]{2,3}(-[A-Za-z]{2,4})?$)

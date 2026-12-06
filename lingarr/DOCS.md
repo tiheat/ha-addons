@@ -36,8 +36,9 @@ caminhos.
 | --- | --- |
 | `sonarr_url` / `sonarr_api_key` | Endereço interno e chave de API do Sonarr (Settings → General). Vazios, a integração é configurada na interface. |
 | `radarr_url` / `radarr_api_key` | O mesmo para o Radarr. |
-| `ollama_endpoint` | Endpoint de chat compatível com OpenAI, ex.: `http://192.168.31.219:11434/v1/chat/completions`. Preenchido, a lista de serviços de tradução é recriada a cada início com o Ollama (`localai`) como principal e a tradução em lotes ligada; vazio, os serviços são configurados na interface. |
+| `ollama_endpoint` | Endpoint de chat compatível com OpenAI, ex.: `http://192.168.31.219:11434/v1/chat/completions`. Preenchido, a lista de serviços de tradução é recriada a cada início com o Ollama (`localai`) como principal; vazio, os serviços são configurados na interface. |
 | `ollama_model` | Modelo do Ollama usado na tradução (ex.: `qwen3.5:4b`, `translategemma:4b`). |
+| `batch_translation` | Traduz em lotes de falas (JSON). Mais rápido, mas modelos pequenos às vezes devolvem o lote quebrado e o episódio falha; desligado (padrão), traduz uma fala por vez com 2 falas de contexto antes e depois. |
 | `fallback_google` | Adiciona o Google Translate como reserva, usado quando o Ollama falha (ex.: PC desligado). |
 | `source_language` | Idioma da legenda de origem (padrão `en`). |
 | `target_language` | Idioma de destino (padrão `pt-BR`). |

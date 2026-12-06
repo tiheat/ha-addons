@@ -4,7 +4,9 @@ Muitos releases brasileiros (e a Crunchyroll) marcam legendas e audios em
 portugues do Brasil so como `por` / `pt`, portugues generico. Bazarr, Lingarr e
 Jellyfin entendem isso como portugues de Portugal e tratam o arquivo como "sem
 pt-BR". O Tagarr reescreve so o cabecalho do MKV (mkvpropedit, sem remux) para
-`pt-BR` quando ha evidencia clara de que a faixa e brasileira:
+`pt-BR` e poe "Brasil" no nome da faixa (o ffprobe do Bazarr ignora o idioma
+BCP47 e Bazarr/Lingarr reconhecem pt-BR pelo nome) quando ha evidencia clara de
+que a faixa e brasileira:
 
 1. o nome da faixa indica Brasil (Brasil, Brazil, PT-BR, Brazilian, pob); ou
 2. e uma legenda da Crunchyroll (que so distribui portugues do Brasil); ou
@@ -41,6 +43,7 @@ PORT = int(os.environ.get("TAGARR_PORT", "8787"))
 BR_HINT = re.compile(r"bra[sz]il|pt[-_ ]?br\b|\bpob\b", re.I)
 PT_PT_HINT = re.compile(r"portugal|pt[-_ ]?pt\b|europe|lusitan", re.I)
 CR_HINT = re.compile(r"crunchyroll|\bcr\b", re.I)
+BRAZIL_WORD = re.compile(r"bra[sz]il", re.I)
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s", stream=sys.stdout)
 log = logging.getLogger("tagarr")
@@ -64,18 +67,36 @@ def is_generic_portuguese(track):
     return p.get("language") == "por" and ietf(track) in ("por", "pt", "")
 
 
+def br_name(kind, name):
+    """Nome da faixa com "Brasil", ou None se ja tiver.
+
+    O ffprobe usado pelo Bazarr ignora o idioma BCP47 do Matroska e so ve `por`;
+    Bazarr e Lingarr reconhecem pt-BR pelo nome da faixa (brasil, brazil...).
+    Para audio, "PT-BR" no nome ja basta para o Bazarr.
+    """
+    if BRAZIL_WORD.search(name) or (kind == "audio" and BR_HINT.search(name)):
+        return None
+    return f"{name} (Brasil)" if name else "Português (Brasil)"
+
+
 def plan_changes(tracks):
-    """Devolve [(numero, tipo, nome, motivo)] das faixas a marcar como pt-BR."""
+    """Devolve [(numero, tipo, nome atual, novo nome ou None, motivo, mudar idioma)]."""
     names = {t["id"]: t.get("properties", {}).get("track_name") or "" for t in tracks}
     file_is_br = any(ietf(t) == "pt-BR" or (t.get("properties", {}).get("language") == "por" and BR_HINT.search(names[t["id"]]))
                      for t in tracks)
     file_has_pt_pt = any(ietf(t) == "pt-PT" or PT_PT_HINT.search(names[t["id"]]) for t in tracks)
     changes = []
     for t in tracks:
-        if t.get("type") not in ("subtitles", "audio") or not is_generic_portuguese(t):
+        if t.get("type") not in ("subtitles", "audio"):
             continue
         name = names[t["id"]]
-        if PT_PT_HINT.search(name):
+        number = t["properties"]["number"]
+        if ietf(t) == "pt-BR":
+            new_name = br_name(t["type"], name)
+            if new_name:
+                changes.append((number, t["type"], name, new_name, "ja e pt-BR, falta Brasil no nome", False))
+            continue
+        if not is_generic_portuguese(t) or PT_PT_HINT.search(name):
             continue
         if BR_HINT.search(name):
             reason = "nome indica Brasil"
@@ -85,7 +106,7 @@ def plan_changes(tracks):
             reason = "outra faixa do arquivo e pt-BR"
         else:
             continue
-        changes.append((t["properties"]["number"], t["type"], name, reason))
+        changes.append((number, t["type"], name, br_name(t["type"], name), reason, True))
     return changes
 
 
@@ -96,14 +117,18 @@ def fix_file(path):
     changes = plan_changes(tracks_of(path))
     if not changes:
         return False
-    for number, kind, name, reason in changes:
-        log.info("%s %s #%d %r -> pt-BR (%s): %s", "simulado" if DRY_RUN else "corrigindo", kind, number, name, reason,
-                 os.path.basename(path))
+    for number, kind, name, new_name, reason, set_lang in changes:
+        log.info("%s %s #%d %r -> %s%s (%s): %s", "simulado" if DRY_RUN else "corrigindo", kind, number, name,
+                 "pt-BR" if set_lang else "", f" nome {new_name!r}" if new_name else "", reason, os.path.basename(path))
     if DRY_RUN:
         return False
     cmd = ["mkvpropedit", path]
-    for number, _kind, _name, _reason in changes:
-        cmd += ["--edit", f"track:@{number}", "--set", "language=pt-BR"]
+    for number, _kind, _name, new_name, _reason, set_lang in changes:
+        cmd += ["--edit", f"track:@{number}"]
+        if set_lang:
+            cmd += ["--set", "language=pt-BR"]
+        if new_name:
+            cmd += ["--set", f"name={new_name}"]
     out = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
     if out.returncode not in (0, 1):
         raise RuntimeError(f"mkvpropedit falhou ({out.returncode}): {out.stdout.strip()} {out.stderr.strip()}")

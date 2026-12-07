@@ -16,7 +16,7 @@ reconhecem o pt-BR pelo nome da faixa (Brasil, Brazil). Faixas que já estão co
 
 As regras para considerar uma faixa genérica como brasileira:
 
-1. o nome da faixa indica Brasil (`Brasil`, `Brazil`, `PT-BR`, `pob`); ou
+1. o nome da faixa indica Brasil (`Brasil`, `Brazil`, `PT-BR`, `pob` ou `BR` como palavra isolada, ex.: `Portuguese [BR]`); ou
 2. é uma legenda da Crunchyroll, que só distribui português do Brasil; ou
 3. outra faixa do mesmo arquivo é explicitamente pt-BR (ex.: áudio
    `PT-BR AAC 2.0`).

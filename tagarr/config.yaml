@@ -1,5 +1,5 @@
 name: Tagarr
-version: "0.1.1"
+version: "0.2.0"
 slug: tagarr
 description: >-
   Corrige a etiqueta de idioma de legendas e audios em portugues do Brasil
@@ -30,6 +30,10 @@ ports_description:
 #   pede ao Bazarr para reler o disco da serie/filme. Vazio, nao avisa.
 # scan_on_start / scan_paths: varre essas pastas a cada inicio (util uma vez,
 #   para corrigir a biblioteca existente).
+# extract_english: em arquivos sem audio nem legenda pt-BR, extrai a melhor
+#   legenda inglesa de texto para <video>.en.ass/.srt (sem as linhas de efeito),
+#   que o Lingarr usa como origem em vez de extrair a faixa inteira.
+# clean_min_lines: so limpa legendas .ass com pelo menos esse numero de linhas.
 # dry_run: so registra no log o que seria alterado.
 options:
   bazarr_url: http://a0d7b954-bazarr:6767
@@ -37,6 +41,8 @@ options:
   scan_on_start: false
   scan_paths:
     - /media
+  extract_english: true
+  clean_min_lines: 1500
   dry_run: false
 schema:
   bazarr_url: url?
@@ -44,4 +50,6 @@ schema:
   scan_on_start: bool
   scan_paths:
     - str
+  extract_english: bool
+  clean_min_lines: int(100,100000)
   dry_run: bool

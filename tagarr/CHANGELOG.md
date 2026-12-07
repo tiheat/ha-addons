@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0
+- Em arquivos sem audio nem legenda pt-BR, extrai a melhor legenda inglesa de
+  texto (mkvextract) para `<video>.en.ass`/`.srt`, ja sem as linhas de efeito
+  dos fansubs (letreiros animados quadro a quadro, karaoke silaba por silaba,
+  camadas repetidas). O Lingarr usa esse arquivo como origem e nao extrai a faixa
+  inteira, que podia ter dezenas de milhares de linhas.
+- `.en.ass` grandes ja existentes sao limpos na varredura (original em `.orig`).
+- Opcoes `extract_english` e `clean_min_lines`.
+
 ## 0.1.1
 - Acrescenta "(Brasil)" ao nome das faixas marcadas como pt-BR: o ffprobe do
   Bazarr ignora o idioma BCP47 do Matroska, e Bazarr e Lingarr reconhecem pt-BR

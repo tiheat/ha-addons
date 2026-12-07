@@ -27,6 +27,7 @@ import logging
 import os
 import queue
 import re
+import statistics
 import subprocess
 import sys
 import threading
@@ -39,6 +40,8 @@ DRY_RUN = bool(OPTIONS.get("dry_run", False))
 BAZARR_URL = (OPTIONS.get("bazarr_url") or "").rstrip("/")
 BAZARR_KEY = OPTIONS.get("bazarr_api_key") or ""
 PORT = int(os.environ.get("TAGARR_PORT", "8787"))
+EXTRACT_ENGLISH = bool(OPTIONS.get("extract_english", True))
+CLEAN_MIN_LINES = int(OPTIONS.get("clean_min_lines", 1500))
 
 BR_HINT = re.compile(r"bra[sz]il|pt[-_ ]?br\b|\bpob\b", re.I)
 PT_PT_HINT = re.compile(r"portugal|pt[-_ ]?pt\b|europe|lusitan", re.I)
@@ -110,13 +113,20 @@ def plan_changes(tracks):
     return changes
 
 
-def fix_file(path):
-    """Corrige um MKV; devolve True se alterou."""
+def process_file(path):
+    """Corrige as etiquetas e prepara a legenda inglesa limpa; devolve True se alterou o MKV."""
     if not path.lower().endswith(".mkv") or not os.path.isfile(path):
         return False
-    changes = plan_changes(tracks_of(path))
-    if not changes:
-        return False
+    tracks = tracks_of(path)
+    changes = plan_changes(tracks)
+    retagged = fix_tags(path, changes) if changes else False
+    if EXTRACT_ENGLISH and not has_pt_br(path, tracks, changes):
+        prepare_english_source(path, tracks)
+    return retagged
+
+
+def fix_tags(path, changes):
+    """Aplica as mudancas de etiqueta/nome; devolve True se alterou."""
     for number, kind, name, new_name, reason, set_lang in changes:
         log.info("%s %s #%d %r -> %s%s (%s): %s", "simulado" if DRY_RUN else "corrigindo", kind, number, name,
                  "pt-BR" if set_lang else "", f" nome {new_name!r}" if new_name else "", reason, os.path.basename(path))
@@ -133,6 +143,145 @@ def fix_file(path):
     if out.returncode not in (0, 1):
         raise RuntimeError(f"mkvpropedit falhou ({out.returncode}): {out.stdout.strip()} {out.stderr.strip()}")
     return True
+
+
+# ---------------------------------------------------------------- legenda inglesa de origem
+#
+# O Lingarr traduz a partir de <video>.en.ass/.srt e, se o arquivo ja existir,
+# nao extrai a faixa inglesa de novo. Os Blu-rays de fansub animam letreiros
+# quadro a quadro: um episodio de 400 falas vira 58 mil linhas "Dialogue" e o
+# Lingarr manda cada uma ao modelo. O Tagarr extrai a melhor faixa inglesa e
+# grava a versao sem as linhas de efeito, antes de o Lingarr chegar.
+
+TEXT_CODECS = {"S_TEXT/ASS": ".ass", "S_TEXT/SSA": ".ass", "S_TEXT/UTF8": ".srt"}
+NOT_DIALOGUE = re.compile(r"sign|song|forced|comment|karaoke", re.I)
+ASS_TAG = re.compile(r"\{[^}]*\}")
+ASS_DRAW = re.compile(r"\\p[1-9]")
+PT_BR_EXTERNAL = (".pt-br.", ".pt-BR.", ".pb.", ".pob.")
+
+
+def has_pt_br(path, tracks, changes):
+    """O arquivo ja tem audio ou legenda pt-BR (embutida, recem-corrigida ou externa)?"""
+    if any(set_lang for *_rest, set_lang in changes):
+        return True
+    for t in tracks:
+        name = t.get("properties", {}).get("track_name") or ""
+        if t.get("type") in ("audio", "subtitles") and (
+                ietf(t) == "pt-BR" or (t.get("properties", {}).get("language") == "por" and BRAZIL_WORD.search(name))):
+            return True
+    base = os.path.splitext(os.path.basename(path))[0]
+    folder = os.path.dirname(path)
+    return any(f.startswith(base) and any(tag in f for tag in PT_BR_EXTERNAL) for f in os.listdir(folder))
+
+
+def best_english_track(tracks):
+    candidates = []
+    for t in tracks:
+        p = t.get("properties", {})
+        if t.get("type") != "subtitles" or p.get("codec_id") not in TEXT_CODECS:
+            continue
+        if not (p.get("language") == "eng" or ietf(t).startswith("en")) or p.get("forced_track"):
+            continue
+        name = p.get("track_name") or ""
+        if NOT_DIALOGUE.search(name):
+            continue
+        score = (0 if re.search(r"full|dialog", name, re.I) else 1,
+                 1 if re.search(r"honorific", name, re.I) or ietf(t) == "en-JP" else 0,
+                 t["id"])
+        candidates.append((score, t))
+    return min(candidates, key=lambda c: c[0])[1] if candidates else None
+
+
+def ass_ms(t):
+    h, m, s = t.split(":")
+    return int((int(h) * 3600 + int(m) * 60 + float(s)) * 1000)
+
+
+def ass_visible(line):
+    parts = line.split(",", 9)
+    return ASS_TAG.sub("", parts[9]).replace("\\N", " ").replace("\\n", " ").strip() if len(parts) == 10 else ""
+
+
+def clean_ass(lines):
+    """Remove desenhos, linhas-relampago, estilos de efeito e camadas repetidas; mantem as falas."""
+    dialogue = [l for l in lines if l.startswith("Dialogue:")]
+    lengths = {}
+    for l in dialogue:
+        lengths.setdefault(l.split(",", 4)[3], []).append(len(ass_visible(l)))
+    fx_styles = {s for s, v in lengths.items() if len(v) >= 200 and statistics.median(v) <= 3}
+    kept, seen = [], set()
+    for l in lines:
+        if l.startswith("Dialogue:"):
+            parts = l.split(",", 9)
+            text = ass_visible(l)
+            try:
+                duration = ass_ms(parts[2]) - ass_ms(parts[1])
+            except (ValueError, IndexError):
+                duration = 1000
+            key = (parts[1], parts[2], text)
+            if (not text or ASS_DRAW.search(parts[9] if len(parts) == 10 else "") or duration < 150
+                    or (len(text) <= 2 and duration < 500) or parts[3] in fx_styles or key in seen):
+                continue
+            seen.add(key)
+        kept.append(l)
+    return kept
+
+
+def clean_ass_file(path):
+    """Limpa um .ass grande no lugar (original em .orig); devolve (antes, depois) ou None."""
+    with open(path, encoding="utf-8-sig", errors="replace") as f:
+        lines = f.readlines()
+    before = sum(1 for l in lines if l.startswith("Dialogue:"))
+    if before < CLEAN_MIN_LINES:
+        return None
+    kept = clean_ass(lines)
+    after = sum(1 for l in kept if l.startswith("Dialogue:"))
+    if after == before or DRY_RUN:
+        return (before, after) if after != before else None
+    backup = path + ".orig"
+    if not os.path.exists(backup):
+        os.replace(path, backup)
+    with open(path, "w", encoding="utf-8-sig") as f:
+        f.writelines(kept)
+    return before, after
+
+
+def prepare_english_source(path, tracks):
+    base = os.path.splitext(path)[0]
+    existing = [base + ext for ext in (".en.ass", ".en.srt") if os.path.exists(base + ext)]
+    if existing:
+        if existing[0].endswith(".ass") and not os.path.exists(existing[0] + ".orig"):
+            result = clean_ass_file(existing[0])
+            if result:
+                log.info("legenda inglesa limpa: %d -> %d linhas: %s", *result, os.path.basename(existing[0]))
+        return
+    track = best_english_track(tracks)
+    if not track:
+        return
+    p = track["properties"]
+    target = base + ".en" + TEXT_CODECS[p["codec_id"]]
+    log.info("%s legenda inglesa #%d %r: %s", "simulando extracao da" if DRY_RUN else "extraindo",
+             p.get("number"), p.get("track_name") or "", os.path.basename(target))
+    if DRY_RUN:
+        return
+    tmp = target + ".tagarr-tmp"
+    out = subprocess.run(["mkvextract", path, "tracks", f"{track['id']}:{tmp}"], capture_output=True, text=True,
+                         timeout=1800)
+    if out.returncode not in (0, 1) or not os.path.exists(tmp):
+        if os.path.exists(tmp):
+            os.remove(tmp)
+        raise RuntimeError(f"mkvextract falhou ({out.returncode}): {out.stdout.strip()[-300:]} {out.stderr.strip()}")
+    if target.endswith(".ass"):
+        with open(tmp, encoding="utf-8-sig", errors="replace") as f:
+            lines = f.readlines()
+        before = sum(1 for l in lines if l.startswith("Dialogue:"))
+        if before >= CLEAN_MIN_LINES:
+            kept = clean_ass(lines)
+            with open(tmp, "w", encoding="utf-8-sig") as f:
+                f.writelines(kept)
+            log.info("legenda inglesa limpa: %d -> %d linhas", before,
+                     sum(1 for l in kept if l.startswith("Dialogue:")))
+    os.replace(tmp, target)
 
 
 def bazarr_rescan(kind, arr_id):
@@ -155,7 +304,7 @@ def scan(root):
     changed = 0
     for f in files:
         try:
-            changed += fix_file(f)
+            changed += process_file(f)
         except Exception as e:
             log.error("%s: %s", f, e)
     log.info("varredura de %s: %d arquivo(s) corrigido(s)", root, changed)
@@ -167,7 +316,7 @@ def worker():
         try:
             if job["kind"] == "scan":
                 scan(job["path"])
-            elif fix_file(job["path"]):
+            elif process_file(job["path"]):
                 bazarr_rescan(job["kind"], job["arr_id"])
         except Exception as e:
             log.error("%s: %s", job.get("path"), e)

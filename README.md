@@ -11,6 +11,7 @@ Custom Home Assistant add-ons, previously kept as local add-ons in `/addons`.
 | Yamtrack (rastreador de mídia) | [`yamtrack`](yamtrack) | [FuzzyGrim/Yamtrack](https://github.com/FuzzyGrim/Yamtrack) |
 | Lingarr (tradução de legendas) | [`lingarr`](lingarr) | [lingarr-translate/lingarr](https://github.com/lingarr-translate/lingarr) |
 | Tagarr (etiqueta pt-BR em MKVs) | [`tagarr`](tagarr) | [MKVToolNix](https://mkvtoolnix.download) |
+| Cleanuparr (limpeza de downloads, com acesso a `/media`) | [`cleanuparr`](cleanuparr) | [Cleanuparr/Cleanuparr](https://github.com/Cleanuparr/Cleanuparr) |
 | Claude Code (Remote Control, modo controlado) | [`claude-code`](claude-code) | [code.claude.com](https://code.claude.com/docs) |
 
 ## Installation

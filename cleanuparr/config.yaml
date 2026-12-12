@@ -1,0 +1,36 @@
+name: Cleanuparr
+version: "2.11.3"
+slug: cleanuparr
+description: >-
+  Remove downloads travados, indesejados e orfaos do Sonarr, Radarr e do
+  qBittorrent, com acesso a midia do Home Assistant para limpar os arquivos
+  que nenhum *arr usa mais.
+url: https://github.com/Cleanuparr/Cleanuparr
+arch:
+  - amd64
+  - aarch64
+init: false
+startup: application
+boot: auto
+
+# addon_config: banco, chaves e logs ficam em /config (no host,
+#   /addon_configs/08ac8ee6_cleanuparr), o caminho que o Cleanuparr usa dentro
+#   de containers, e entram nos backups.
+# media: os caminhos vem do qBittorrent e do Sonarr/Radarr (ex.:
+#   /media/patricio/downloads); montando a midia do Home Assistant no mesmo
+#   /media, a limpeza de downloads orfaos encontra e apaga os arquivos sem
+#   mapeamento de caminhos.
+map:
+  - addon_config:rw
+  - media:rw
+
+ports:
+  # Porta publicada no host. Com `null`, a interface so responde na rede
+  # interna dos add-ons, em http://08ac8ee6-cleanuparr:11011 (remova tambem
+  # `webui` e `watchdog`, que dependem da porta).
+  11011/tcp: 11011
+ports_description:
+  11011/tcp: Interface web (HTTP)
+
+webui: http://[HOST]:[PORT:11011]/
+watchdog: tcp://[HOST]:[PORT:11011]

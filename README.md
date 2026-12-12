@@ -13,6 +13,7 @@ Custom Home Assistant add-ons, previously kept as local add-ons in `/addons`.
 | Tagarr (etiqueta pt-BR em MKVs) | [`tagarr`](tagarr) | [MKVToolNix](https://mkvtoolnix.download) |
 | Cleanuparr (limpeza de downloads, com acesso a `/media`) | [`cleanuparr`](cleanuparr) | [Cleanuparr/Cleanuparr](https://github.com/Cleanuparr/Cleanuparr) |
 | Claude Code (Remote Control, modo controlado) | [`claude-code`](claude-code) | [code.claude.com](https://code.claude.com/docs) |
+| LiteLLM (gateway de IA com Postgres embutido) | [`litellm`](litellm) | [BerriAI/litellm](https://github.com/BerriAI/litellm) |
 
 ## Installation
 

@@ -1,0 +1,9 @@
+# Configuracao fixa do proxy. Modelos e credenciais dos provedores nao ficam
+# aqui: sao cadastrados na interface (/ui) e guardados no Postgres.
+litellm_settings:
+  # Ignora parametros que um provedor nao suporta em vez de falhar.
+  drop_params: true
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  store_model_in_db: true

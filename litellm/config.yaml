@@ -1,0 +1,44 @@
+name: LiteLLM
+version: "1.113.3"
+slug: litellm
+description: >-
+  Gateway de IA: uma API unica compativel com OpenAI na frente de varios
+  provedores (Anthropic, OpenAI, Gemini, OpenRouter, Ollama local...), com
+  modelos cadastrados pela interface, chaves virtuais por app e controle de
+  gastos.
+url: https://github.com/BerriAI/litellm
+arch:
+  - amd64
+  - aarch64
+init: false
+startup: application
+boot: auto
+
+# O Postgres embutido guarda os dados em /data/postgres; com backup "cold" o
+# add-on para durante o backup e os arquivos do banco saem consistentes.
+backup: cold
+
+ports:
+  # Porta publicada no host. Com `null`, a API so responde na rede interna dos
+  # add-ons, em http://08ac8ee6-litellm:4000 (remova tambem `webui` e
+  # `watchdog`, que dependem da porta).
+  4000/tcp: 4000
+ports_description:
+  4000/tcp: API (compativel com OpenAI) e interface em /ui
+
+webui: http://[HOST]:[PORT:4000]/ui
+watchdog: http://[HOST]:[PORT:4000]/health/liveliness
+
+# master_key: chave de administrador (comeca com sk-). Vazia, uma chave e
+#   gerada no primeiro inicio e mostrada no log.
+# ui_username / ui_password: login da interface. Vazios, o usuario e "admin" e
+#   a senha e a master key.
+# Modelos e chaves dos provedores sao cadastrados na interface (/ui).
+options:
+  master_key: ""
+  ui_username: ""
+  ui_password: ""
+schema:
+  master_key: password?
+  ui_username: str?
+  ui_password: password?

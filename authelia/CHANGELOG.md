@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.39.28-2
+
+- Provedor OpenID Connect: quando o `configuration.yml` tem a seção
+  `identity_providers`, o add-on gera `secrets/oidc_hmac` e
+  `secrets/oidc_jwks.pem` e liga o filtro de template para a chave de
+  assinatura ser lida do arquivo.
+
 ## 4.39.28-1
 
 - Senha do notificador SMTP lida de `secrets/smtp_password`, quando o arquivo

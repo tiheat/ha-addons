@@ -26,6 +26,9 @@ Assistant (o add-on para durante o backup para o banco sair consistente):
 | --- | --- |
 | `master_key` | Chave de administrador (`sk-...`). Vazia, uma é gerada no primeiro início e aparece no log do add-on. |
 | `ui_username` / `ui_password` | Login da interface. Vazios, usuário `admin` e senha igual à master key. |
+| `public_url` | Endereço público do LiteLLM (ex.: `https://litellm.home.tieuil.com.br`). Necessário para o SSO. |
+| `sso_issuer` | Endereço do provedor OIDC (ex.: `https://auth.home.tieuil.com.br`). |
+| `sso_client_id` / `sso_client_secret` | Cliente cadastrado no provedor. Com `sso_client_id` vazio, o SSO fica desligado. |
 
 Modelos e chaves dos provedores não ficam nas opções: são cadastrados na
 interface e guardados no banco (as chaves criptografadas com a `salt_key`).
@@ -53,6 +56,19 @@ para o Claude Code e os apps da própria Anthropic.
      -H "Content-Type: application/json" \
      -d '{"model": "ollama/qwen3:4b", "messages": [{"role": "user", "content": "oi"}]}'
    ```
+
+## Login com Authelia (SSO)
+
+1. No Authelia, cadastre o cliente `litellm` (veja a seção de OpenID Connect
+   no DOCS do add-on do Authelia) com o redirect
+   `<public_url>/sso/callback`.
+2. Preencha `public_url`, `sso_issuer`, `sso_client_id` e `sso_client_secret`
+   e reinicie. A interface passa a mostrar o login pelo Authelia.
+3. Quem entra pelo SSO é criado como usuário comum. Para virar admin, um
+   admin muda o papel em **Internal Users** (ou com a master key:
+   `POST /user/update` com `{"user_id": "<usuario>", "user_role": "proxy_admin"}`).
+
+A versão gratuita do LiteLLM cria no máximo 5 usuários pelo SSO.
 
 ## Usando no OpenCode
 

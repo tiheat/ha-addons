@@ -80,6 +80,45 @@ notifier:
 O add-on exporta `AUTHELIA_NOTIFIER_SMTP_PASSWORD_FILE` quando o arquivo existe;
 reinicie o add-on depois de criar o arquivo.
 
+## Login por OpenID Connect (apps com login proprio)
+
+Apps que tem login proprio e suportam OIDC (ex.: LiteLLM) podem usar o
+Authelia como provedor, em vez do forward auth. Adicione ao
+`configuration.yml` uma secao `identity_providers` com a chave de assinatura
+lida do arquivo e um cliente por app:
+
+```yaml
+identity_providers:
+  oidc:
+    jwks:
+      - key_id: main
+        algorithm: RS256
+        use: sig
+        key: {{ secret "/config/secrets/oidc_jwks.pem" | mindent 10 "|" | msquote }}
+    authorization_policies:
+      admins:
+        default_policy: deny
+        rules:
+          - subject: 'group:admins'
+            policy: two_factor
+    clients:
+      - client_id: litellm
+        client_name: LiteLLM
+        client_secret: '$pbkdf2-sha512$...'
+        authorization_policy: admins
+        require_pkce: true
+        pkce_challenge_method: S256
+        redirect_uris:
+          - https://litellm.<dominio>/sso/callback
+        scopes: [openid, profile, email, groups]
+        token_endpoint_auth_method: client_secret_basic
+```
+
+No reinicio, o add-on gera `secrets/oidc_hmac` e `secrets/oidc_jwks.pem` (so
+quando a secao existe) e liga o filtro de template. O `client_secret` vai no
+config como hash PBKDF2; o segredo em texto fica so no app. Endpoints:
+`https://auth.<dominio>/.well-known/openid-configuration`.
+
 ## Usuario bloqueado
 
 Apos 5 falhas em 2 minutos o usuario fica bloqueado por 10 minutos. Para

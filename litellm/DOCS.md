@@ -68,6 +68,11 @@ para o Claude Code e os apps da própria Anthropic.
    admin muda o papel em **Internal Users** (ou com a master key:
    `POST /user/update` com `{"user_id": "<usuario>", "user_role": "proxy_admin"}`).
 
+Com o SSO ligado, o login da interface por usuário e senha (inclusive com a
+master key) fica desligado e a tela de login vai direto para o provedor. Se o
+provedor estiver fora do ar, esvazie `sso_client_id` e reinicie: o login por
+senha volta. A master key continua valendo na API.
+
 A versão gratuita do LiteLLM cria no máximo 5 usuários pelo SSO.
 
 ## Usando no OpenCode

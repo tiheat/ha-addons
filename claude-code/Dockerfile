@@ -7,10 +7,12 @@ FROM alpine:3.22
 
 # bash e curl sao os requisitos documentados do instalador no Alpine;
 # libgcc/libstdc++ cobrem o runtime C++ do binario musl. su-exec derruba os
-# privilegios no modo controlado.
+# privilegios no modo controlado. android-tools traz o adb; docker-cli e
+# docker-cli-compose falam com o Docker do host pelo socket (docker_api).
 RUN apk add --no-cache \
-      bash ca-certificates coreutils curl git github-cli jq less libgcc \
-      libstdc++ openssh-client procps python3 ripgrep su-exec tzdata yq
+      android-tools bash ca-certificates coreutils curl docker-cli \
+      docker-cli-compose git github-cli jq less libgcc libstdc++ \
+      openssh-client procps python3 ripgrep su-exec tzdata yq
 
 # Versao fixa do Claude Code: atualize trocando o ARG e a `version` do
 # config.yaml. O instalador oficial baixa o binario e confere o checksum; o

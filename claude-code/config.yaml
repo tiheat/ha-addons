@@ -1,5 +1,5 @@
 name: Claude Code
-version: "2.1.314.4"
+version: "2.1.314.5"
 slug: claude_code
 description: >-
   Claude Code sempre ligado no Home Assistant, controlado de qualquer lugar
@@ -34,6 +34,15 @@ map:
 homeassistant_api: true
 hassio_api: true
 hassio_role: manager
+
+# Docker do host (/run/docker.sock) para a CLI `docker`. O Supervisor so monta
+# o socket com o "Modo de protecao" do add-on desligado. O socket e do root:
+# so o modo livre usa; no modo controlado o usuario claude nao tem acesso.
+docker_api: true
+
+# Dispositivos USB (/dev/bus/usb) para o `adb` por cabo. O adb por rede
+# (`adb connect <ip>:5555`) funciona sem isso, em qualquer modo.
+usb: true
 
 # controlled_mode: ligado, o Claude so le as configuracoes (HA, add-ons,
 #   /share) e nao recebe o token do Supervisor. Desligado, roda como root com

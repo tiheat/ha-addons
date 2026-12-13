@@ -106,6 +106,8 @@ $MEDIA_TEXT
 - /data/workspace: pasta de trabalho persistente (clone repositorios aqui).
 - No modo livre, \`ha\` (CLI do Supervisor) e \`curl -H "Authorization: Bearer \$SUPERVISOR_TOKEN" http://supervisor/core/api/...\` acessam o Home Assistant.
 - Sempre valide a configuracao (\`ha core check\`) antes de reiniciar o Core.
+- \`docker\` (e \`docker compose\`): Docker do host, so no modo livre e com o modo de protecao do add-on desligado. Os containers do Home Assistant e dos add-ons (prefixos \`homeassistant\`, \`hassio_\`, \`addon_\`) sao gerenciados pelo Supervisor: prefira \`ha\` para eles.
+- \`adb\`: por rede (\`adb connect <ip>:5555\`) em qualquer modo; por USB so no modo livre. As chaves ficam em \$HOME/.android.
 EOF
 chmod 644 "$POLICY_DIR/managed-settings.json" "$POLICY_DIR/CLAUDE.md"
 
@@ -122,6 +124,12 @@ CLAUDE_PERMISSION_MODE=$PERMISSION_MODE CLAUDE_REMOTE_CONTROL_SESSION_NAME_PREFI
 # shown in claude.ai/code is overridden at the libc level instead.
 if [ -n "$MACHINE_NAME" ]; then
   BASE_ENV="$BASE_ENV LD_PRELOAD=/usr/local/lib/libhostname.so HOSTNAME_OVERRIDE=$MACHINE_NAME"
+fi
+
+# The Docker socket is root on the host, so controlled mode must not reach it.
+if [ "$CONTROLLED" = "true" ] && [ -S /run/docker.sock ] &&
+  su-exec claude test -w /run/docker.sock; then
+  echo "[claude-code] WARNING: /run/docker.sock is writable by 'claude' in controlled mode"
 fi
 
 if [ "$CONTROLLED" = "true" ]; then

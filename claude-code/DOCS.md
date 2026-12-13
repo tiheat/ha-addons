@@ -101,6 +101,38 @@ via `LD_PRELOAD`. Deixe a opção vazia para voltar ao hostname. Ao trocar o
 nome, o claude.ai/code pode passar a mostrar um ambiente novo; o antigo fica
 offline e pode ser ignorado.
 
+## Ferramentas: `docker` e `adb`
+
+### Docker
+
+O add-on traz a CLI `docker` (com `docker compose`) e pede acesso ao Docker do
+host (`docker_api`). Para o Supervisor entregar o socket:
+
+1. Na página do add-on, desligue o **Modo de proteção**.
+2. Use o **modo livre** (`controlled_mode: false`) e reinicie o add-on.
+
+O socket pertence ao root, então no modo controlado o usuário `claude` não o
+alcança (o log avisa se, por algum motivo, alcançar). Acesso ao Docker equivale
+a root no host: ele pode parar, criar e apagar qualquer container. Os
+containers do Home Assistant e dos add-ons (`homeassistant`, `hassio_*`,
+`addon_*`) são do Supervisor; para eles prefira a CLI `ha`.
+
+```bash
+docker ps
+docker compose -f /share/minha-stack/compose.yaml up -d
+```
+
+### adb (Android)
+
+- **Por rede**, em qualquer modo: ative a depuração por rede no aparelho
+  (ou `adb tcpip 5555` uma vez pelo cabo) e rode `adb connect <ip>:5555`.
+  Na primeira conexão, aceite a chave na tela do aparelho.
+- **Por USB**, só no modo livre: o add-on recebe `/dev/bus/usb`, mas os
+  dispositivos são do root.
+
+As chaves do adb ficam em `/data/home/.android`, então o aparelho não pede
+autorização de novo a cada reinício.
+
 ## Onde ficam os dados
 
 Tudo em `/data`, incluído nos backups do add-on:
@@ -109,6 +141,7 @@ Tudo em `/data`, incluído nos backups do add-on:
 | --- | --- |
 | `/data/home/.claude/.credentials.json` | Login do claude.ai |
 | `/data/home/.claude.json` | Estado do Claude Code (pasta de trabalho já marcada como confiável) |
+| `/data/home/.android` | Chaves do `adb` |
 | `/data/workspace` | Pasta de trabalho das sessões; clone repositórios aqui (e aponte `workspaces` para eles) |
 
 ## Atualizando

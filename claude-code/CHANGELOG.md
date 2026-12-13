@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.1.314.5
+- `adb` (android-tools) e CLI `docker` (com `docker compose`) disponíveis
+  para o Claude.
+- `docker_api`: o add-on recebe o socket do Docker do host quando o modo de
+  proteção está desligado. Só o modo livre (root) usa.
+- `usb`: dispositivos USB liberados para o `adb` por cabo (modo livre).
+
 ## 2.1.314.4
 - Corrige ambientes que apareciam online no claude.ai/code mas não aceitavam
   sessões: o `claude remote-control --continue` reconectava só uma sessão e,

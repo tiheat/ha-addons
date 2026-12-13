@@ -50,6 +50,30 @@ export LITELLM_SALT_KEY LITELLM_MASTER_KEY
 export_if_set UI_USERNAME ui_username
 export_if_set UI_PASSWORD ui_password
 
+# --- SSO (OpenID Connect) -----------------------------------------------------
+# Endpoint paths follow Authelia's (/api/oidc/...); PKCE is always on.
+PUBLIC_URL=$(option public_url)
+SSO_ISSUER=$(option sso_issuer)
+SSO_CLIENT_ID=$(option sso_client_id)
+if [ -n "$SSO_CLIENT_ID" ]; then
+  if [ -z "$PUBLIC_URL" ] || [ -z "$SSO_ISSUER" ] || [ -z "$(option sso_client_secret)" ]; then
+    echo "[litellm] SSO needs public_url, sso_issuer and sso_client_secret" >&2
+    exit 1
+  fi
+  SSO_ISSUER=${SSO_ISSUER%/}
+  export PROXY_BASE_URL=${PUBLIC_URL%/}
+  export GENERIC_CLIENT_ID="$SSO_CLIENT_ID"
+  export GENERIC_CLIENT_SECRET="$(option sso_client_secret)"
+  export GENERIC_AUTHORIZATION_ENDPOINT="$SSO_ISSUER/api/oidc/authorization"
+  export GENERIC_TOKEN_ENDPOINT="$SSO_ISSUER/api/oidc/token"
+  export GENERIC_USERINFO_ENDPOINT="$SSO_ISSUER/api/oidc/userinfo"
+  export GENERIC_SCOPE="openid email profile groups"
+  export GENERIC_CLIENT_USE_PKCE=true
+  echo "[litellm] SSO on: $SSO_ISSUER (client $SSO_CLIENT_ID), callback $PROXY_BASE_URL/sso/callback"
+elif [ -n "$PUBLIC_URL" ]; then
+  export PROXY_BASE_URL=${PUBLIC_URL%/}
+fi
+
 # --- Postgres -----------------------------------------------------------------
 if [ -s "$PGDATA/PG_VERSION" ] && [ "$(cat "$PGDATA/PG_VERSION")" != "$PG_MAJOR" ]; then
   echo "[litellm] database in $PGDATA is Postgres $(cat "$PGDATA/PG_VERSION"), this image runs $PG_MAJOR; see DOCS.md" >&2

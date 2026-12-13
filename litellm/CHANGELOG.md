@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.113.3-1
+- Login da interface por OpenID Connect (ex.: Authelia), com PKCE: opções
+  `public_url`, `sso_issuer`, `sso_client_id` e `sso_client_secret`.
+
 ## 1.113.3
 - Primeira versão: LiteLLM 1.113.3 com Postgres 17 embutido (chaves virtuais,
   modelos cadastrados na interface e histórico de gastos em `/data`), modelos

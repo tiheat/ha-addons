@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+- Reconhece "BR" como palavra isolada no nome de faixas em portugues (ex.:
+  `Portuguese [BR]`, `Português (BR)`) como indicacao de pt-BR.
+
 ## 0.2.0
 - Em arquivos sem audio nem legenda pt-BR, extrai a melhor legenda inglesa de
   texto (mkvextract) para `<video>.en.ass`/`.srt`, ja sem as linhas de efeito

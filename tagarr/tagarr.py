@@ -43,7 +43,7 @@ PORT = int(os.environ.get("TAGARR_PORT", "8787"))
 EXTRACT_ENGLISH = bool(OPTIONS.get("extract_english", True))
 CLEAN_MIN_LINES = int(OPTIONS.get("clean_min_lines", 1500))
 
-BR_HINT = re.compile(r"bra[sz]il|pt[-_ ]?br\b|\bpob\b", re.I)
+BR_HINT = re.compile(r"bra[sz]il|pt[-_ ]?br\b|\bpob\b|\bbr\b", re.I)
 PT_PT_HINT = re.compile(r"portugal|pt[-_ ]?pt\b|europe|lusitan", re.I)
 CR_HINT = re.compile(r"crunchyroll|\bcr\b", re.I)
 BRAZIL_WORD = re.compile(r"bra[sz]il", re.I)

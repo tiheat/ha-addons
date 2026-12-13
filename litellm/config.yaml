@@ -1,5 +1,5 @@
 name: LiteLLM
-version: "1.113.3-1"
+version: "1.113.3-2"
 slug: litellm
 description: >-
   Gateway de IA: uma API unica compativel com OpenAI na frente de varios
@@ -39,12 +39,12 @@ watchdog: http://[HOST]:[PORT:4000]/health/liveliness
 #   provedor (ex.: https://auth.example.com) e public_url o endereco publico
 #   do LiteLLM, usado no retorno do login (<public_url>/sso/callback).
 #   A versao gratuita do LiteLLM aceita ate 5 usuarios por SSO.
+#   public_url e sso_issuer nao tem valor padrao: o Supervisor recusa string
+#   vazia em campo do tipo url.
 options:
   master_key: ""
   ui_username: ""
   ui_password: ""
-  public_url: ""
-  sso_issuer: ""
   sso_client_id: ""
   sso_client_secret: ""
 schema:

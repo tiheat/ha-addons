@@ -7,3 +7,8 @@ litellm_settings:
 general_settings:
   master_key: os.environ/LITELLM_MASTER_KEY
   store_model_in_db: true
+  # Com o SSO configurado, a interface so aceita login pelo provedor (o login
+  # admin + master key some) e a tela de login redireciona direto para ele.
+  # Sem SSO, nada muda. A master key continua valendo na API.
+  disable_password_login_when_sso_enabled: true
+  auto_redirect_ui_login_to_sso: true

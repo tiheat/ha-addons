@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.113.3-2
+- Corrige a atualização para 1.113.3-1, que não iniciava ("expected a URL"):
+  `public_url` e `sso_issuer` não têm mais valor padrão vazio.
+- Com o SSO ligado, a interface só aceita login pelo provedor (o login com
+  usuário e senha/master key é desligado) e a tela de login redireciona direto
+  para ele. A master key continua valendo na API.
+
 ## 1.113.3-1
 - Login da interface por OpenID Connect (ex.: Authelia), com PKCE: opções
   `public_url`, `sso_issuer`, `sso_client_id` e `sso_client_secret`.

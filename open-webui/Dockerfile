@@ -8,7 +8,7 @@ ENV TZ=America/Bahia \
     HF_HOME=/data/cache/embedding/models \
     ENABLE_OLLAMA_API=false
 
-COPY run.sh /run.sh
+COPY run.sh comfyui-workflow.json comfyui-nodes.json /
 RUN chmod +x /run.sh
 
 CMD ["/run.sh"]

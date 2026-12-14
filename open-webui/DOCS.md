@@ -69,6 +69,12 @@ Com o ComfyUI configurado, peça uma imagem no chat pelo botão **Imagem** (ou
 em inglês e o ComfyUI gera. No nitro5, o ComfyUI pega a GPU emprestada da fila,
 então uma imagem pode esperar uma transcrição ou um chat terminarem.
 
+O workflow e o mapeamento dos nós (prompt no nó 6, negativo no 7, modelo no
+4, tamanho no 5, passos e seed no 3) vêm de `comfyui-workflow.json` e
+`comfyui-nodes.json` no primeiro início. A imagem só é gerada quando a opção
+**Imagem** está ligada na conversa: o modelo de chat recebe a ferramenta
+`generate_image` e decide chamá-la.
+
 ## Nginx Proxy Manager
 
 Publique `http://08ac8ee6-open-webui:8080` com **WebSockets** ligado e sem o

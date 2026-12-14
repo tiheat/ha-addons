@@ -73,6 +73,10 @@ if [ -n "$COMFYUI_URL" ]; then
   export IMAGE_GENERATION_ENGINE=comfyui
   export COMFYUI_BASE_URL="${COMFYUI_URL%/}"
   export IMAGE_GENERATION_MODEL="$(option comfyui_checkpoint)"
+  # Open WebUI has no default node mapping: without it the prompt, model and
+  # size never reach the workflow. SD 1.5 text-to-image, mapped node by node.
+  export COMFYUI_WORKFLOW="$(cat /comfyui-workflow.json)"
+  export COMFYUI_WORKFLOW_NODES="$(cat /comfyui-nodes.json)"
   export IMAGE_SIZE=512x512
   export IMAGE_STEPS=25
   export ENABLE_IMAGE_PROMPT_GENERATION=true

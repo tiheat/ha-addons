@@ -14,6 +14,7 @@ Custom Home Assistant add-ons, previously kept as local add-ons in `/addons`.
 | Cleanuparr (limpeza de downloads, com acesso a `/media`) | [`cleanuparr`](cleanuparr) | [Cleanuparr/Cleanuparr](https://github.com/Cleanuparr/Cleanuparr) |
 | Claude Code (Remote Control, modo controlado) | [`claude-code`](claude-code) | [code.claude.com](https://code.claude.com/docs) |
 | LiteLLM (gateway de IA com Postgres embutido) | [`litellm`](litellm) | [BerriAI/litellm](https://github.com/BerriAI/litellm) |
+| Open WebUI (chat com LiteLLM e ComfyUI, login pelo Authelia) | [`open-webui`](open-webui) | [open-webui/open-webui](https://github.com/open-webui/open-webui) |
 
 ## Installation
 

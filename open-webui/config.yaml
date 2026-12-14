@@ -1,0 +1,57 @@
+name: Open WebUI
+version: "0.14.0"
+slug: open-webui
+description: >-
+  Chat no navegador para os modelos do LiteLLM, com geracao de imagens pelo
+  ComfyUI e login pelo Authelia (OpenID Connect).
+url: https://github.com/open-webui/open-webui
+arch:
+  - amd64
+  - aarch64
+init: false
+startup: application
+boot: auto
+
+# Banco SQLite e uploads em /data; com backup "cold" o add-on para durante o
+# backup e o banco sai consistente.
+backup: cold
+
+# Sem porta publicada: responde na rede interna dos add-ons, em
+# http://08ac8ee6-open-webui:8080, e e publicado pelo Nginx Proxy Manager
+# (com WebSockets ligado).
+ports:
+  8080/tcp: null
+ports_description:
+  8080/tcp: Interface web (HTTP)
+
+# public_url: endereco publico (ex.: https://chat.example.com).
+# oidc_*: login pelo provedor OpenID Connect (ex.: Authelia). Com
+#   oidc_client_id vazio, o login local do Open WebUI fica ativo.
+# admin_groups / allowed_groups: grupos do provedor (claim "groups") que
+#   entram como admin e como usuario; separados por virgula. Quem nao esta
+#   em nenhum deles e recusado.
+# litellm_*, task_model, comfyui_*: valores do PRIMEIRO inicio. Depois o
+#   Open WebUI guarda tudo no banco e as mudancas sao feitas em Admin
+#   Settings (Connections e Images).
+options:
+  oidc_provider_name: Authelia
+  oidc_client_id: ""
+  oidc_client_secret: ""
+  admin_groups: admins
+  allowed_groups: ""
+  litellm_api_key: ""
+  task_model: ""
+  comfyui_checkpoint: v1-5-pruned-emaonly-fp16.safetensors
+schema:
+  public_url: url?
+  oidc_issuer: url?
+  oidc_provider_name: str
+  oidc_client_id: str?
+  oidc_client_secret: password?
+  admin_groups: str
+  allowed_groups: str?
+  litellm_url: url?
+  litellm_api_key: password?
+  task_model: str?
+  comfyui_url: url?
+  comfyui_checkpoint: str?

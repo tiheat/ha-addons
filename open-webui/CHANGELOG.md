@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.14.0-3
+- O ID de cada conversa vai para o LiteLLM no cabeçalho
+  `X-OpenWebUI-Session-Id`, que ele repassa como sessão ao provedor. Sem
+  isso, os modelos do OpenCode Go recusavam os pedidos (`MissingSessionID`).
+  Junto vão os cabeçalhos `X-OpenWebUI-User-*` (nome, id, e-mail e papel).
+
 ## 0.14.0-2
 - Instalação nova com ComfyUI já vem com o workflow de texto para imagem (SD
   1.5, dpmpp_2m/karras, cfg 7, prompt negativo padrão) e o mapeamento dos

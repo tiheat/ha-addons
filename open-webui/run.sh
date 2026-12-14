@@ -16,6 +16,8 @@ PUBLIC_URL=$(option public_url)
 PUBLIC_URL=${PUBLIC_URL%/}
 if [ -n "$PUBLIC_URL" ]; then
   export WEBUI_URL="$PUBLIC_URL"
+  # Only the published address may call the API from a browser (default: any).
+  export CORS_ALLOW_ORIGIN="$PUBLIC_URL"
 fi
 
 # --- Login (OpenID Connect) ---------------------------------------------------

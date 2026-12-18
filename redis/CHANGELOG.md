@@ -1,5 +1,9 @@
 # Changelog
 
+## 8.12.2-1
+- O log de início mostrava `persistence` em branco quando a opção estava
+  desligada (o comportamento já estava certo).
+
 ## 8.12.2
 - Primeira versão: Redis 8.12.2 (imagem oficial, com os módulos de busca,
   JSON, bloom e timeseries), só na rede interna dos add-ons

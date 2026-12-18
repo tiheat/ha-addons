@@ -9,8 +9,10 @@ DATA_DIR=/data/redis
 CONF_DIR=/tmp/redis
 CONF=$CONF_DIR/redis.conf
 
+# Missing (optional) options print as an empty string; `//` would also blank
+# out a false boolean.
 option() {
-  jq -r --arg k "$1" '.[$k] // "" | tostring' "$OPTIONS"
+  jq -r --arg k "$1" '.[$k] | if . == null then "" else tostring end' "$OPTIONS"
 }
 
 PASSWORD=$(option password)

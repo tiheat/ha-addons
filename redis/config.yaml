@@ -1,0 +1,40 @@
+name: Redis
+version: "8.12.2"
+slug: redis
+description: >-
+  Redis (cache em memoria) para os outros add-ons, como o cache de respostas
+  do LiteLLM. Com senha, limite de memoria e os modulos do Redis 8 (busca
+  vetorial para o cache semantico).
+url: https://github.com/redis/redis
+arch:
+  - amd64
+  - aarch64
+init: false
+startup: services
+boot: auto
+
+ports:
+  # Com `null`, nada e publicado no host: o Redis so responde na rede interna
+  # dos add-ons, em 08ac8ee6-redis:6379 (hostname derivado do slug). Para
+  # acessar de fora do Home Assistant, defina uma porta na aba Rede.
+  6379/tcp: null
+ports_description:
+  6379/tcp: Redis (protocolo RESP)
+
+# password: senha do Redis (usuario "default"). Vazia, uma senha e gerada no
+#   primeiro inicio, guardada no add-on e mostrada no log.
+# maxmemory: limite de memoria (ex.: 256mb, 1gb; 0 = sem limite). Ao chegar
+#   nele, maxmemory_policy decide o que sai; allkeys-lru descarta as chaves
+#   menos usadas, o certo para cache.
+# persistence: grava os dados em /data (AOF) e os recupera no restart.
+#   Desligado, o Redis comeca vazio a cada inicio, o normal para cache.
+options:
+  password: ""
+  maxmemory: 256mb
+  maxmemory_policy: allkeys-lru
+  persistence: false
+schema:
+  password: password?
+  maxmemory: match(^[0-9]+(kb|mb|gb)?$)
+  maxmemory_policy: list(allkeys-lru|allkeys-lfu|allkeys-random|volatile-lru|volatile-lfu|volatile-random|volatile-ttl|noeviction)
+  persistence: bool

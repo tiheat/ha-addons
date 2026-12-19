@@ -7,10 +7,28 @@ shellcheck = "0.12.0"
 hadolint = "2.16.1"
 "aqua:rhysd/actionlint" = "1.7.12"
 yq = "4.55.1"
+yamlfmt = "0.21.0"
+uv = "0.14.0"
+
+[env]
+# Versao do Supervisor cujo schema valida os config.yaml (scripts/validate-config.sh).
+SUPERVISOR_VERSION = "2026.12.4"
 
 [tasks."lint"]
-description = "shellcheck e hadolint nos add-ons alterados (ou nos passados como argumento: mise run lint redis)"
+description = "shellcheck, hadolint e checagens do BuildKit nos add-ons alterados (ou nos passados como argumento: mise run lint redis)"
 run = "scripts/lint-addons.sh"
+
+[tasks."lint:config"]
+description = "config.yaml dos add-ons e repository.yaml no schema do Supervisor (ou so os passados: mise run lint:config redis)"
+run = "scripts/validate-config.sh"
+
+[tasks."fmt"]
+description = "Formata os YAML do repositorio (.yamlfmt)"
+run = "yamlfmt"
+
+[tasks."fmt:check"]
+description = "Falha se algum YAML estiver fora do formato (.yamlfmt)"
+run = "yamlfmt -lint"
 
 [tasks."lint:actions"]
 description = "actionlint nos workflows e shellcheck nos scripts da CI"

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.14.0-6
+- Dockerfile: o check `SecretsUsedInArgOrEnv` do BuildKit fica desligado.
+  `WEBUI_SECRET_KEY_FILE` é o caminho do arquivo da chave, não a chave.
+  A imagem não muda.
+
 ## 0.14.0-5
 - Imagem pronta no GHCR (`ghcr.io/tiheat/open-webui`), publicada pelo CI: o Home
   Assistant baixa a imagem em vez de compilar o add-on no host.

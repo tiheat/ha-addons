@@ -39,7 +39,9 @@ Tools and checks come from [`mise.toml`](mise.toml); CI runs the same tasks.
 
 | Command | What it checks |
 | --- | --- |
-| `mise run lint` | `shellcheck` and `hadolint` on the changed add-ons (or `mise run lint redis`) |
+| `mise run lint` | `shellcheck`, `hadolint` and BuildKit's `docker buildx build --check` on the changed add-ons (or `mise run lint redis`); all of them when the lint setup changes |
+| `mise run lint:config` | every `config.yaml` and `repository.yaml` against the schema of the Supervisor pinned in `mise.toml`, plus duplicate keys; Supervisor deprecation notices are warnings |
+| `mise run fmt` / `fmt:check` | formats the YAML that Home Assistant and GitHub read ([`.yamlfmt`](.yamlfmt)) / fails if one is not formatted |
 | `mise run check:version` | every changed add-on has a higher `version` and a `## <version>` entry in its `CHANGELOG.md` |
 | `mise run lint:actions` | `actionlint` on the workflows, `shellcheck` on `scripts/` |
 

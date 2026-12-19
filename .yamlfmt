@@ -1,0 +1,16 @@
+# yamlfmt (mise run fmt). Valem so os YAML lidos pelo Home Assistant e pelo
+# GitHub; os que entram nas imagens ficam de fora (mudar um deles muda a imagem).
+match_type: doublestar
+include:
+  - "*/config.yaml"
+  - repository.yaml
+  - .yamlfmt
+  - .hadolint.yaml
+  - .github/**/*.yaml
+formatter:
+  type: basic
+  indent: 2
+  retain_line_breaks_single: true
+  # Mantem as quebras das descricoes `>-` em vez de junta-las numa linha.
+  scan_folded_as_literal: true
+  eof_newline: true

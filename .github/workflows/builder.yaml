@@ -1,0 +1,86 @@
+name: Builder
+
+# PR: compila os add-ons alterados para amd64 e aarch64, sem publicar.
+# Push na main: compila e publica no GHCR os add-ons alterados que ja tem
+#   `image` no config.yaml. Uma tag que ja existe nunca e sobrescrita.
+# Manual: compila um add-on e, se pedido, publica mesmo sem `image` (para
+#   testar a publicacao antes de apontar o config.yaml para a imagem).
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      addon:
+        description: Pasta do add-on (ex. redis)
+        required: true
+        type: string
+      publish:
+        description: Publicar no GHCR
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: builder-${{ github.event_name }}-${{ github.ref }}-${{ inputs.addon }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  init:
+    name: Find changed add-ons
+    runs-on: ubuntu-24.04
+    outputs:
+      addons: ${{ steps.select.outputs.addons }}
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Select add-ons
+        id: select
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          BASE_REF: ${{ github.base_ref }}
+          INPUT_ADDON: ${{ inputs.addon }}
+        run: |
+          case "$EVENT" in
+            workflow_dispatch)
+              if [[ ! "$INPUT_ADDON" =~ ^[a-z0-9_-]+$ || ! -f "$INPUT_ADDON/config.yaml" ]]; then
+                echo "::error::'$INPUT_ADDON' nao e uma pasta de add-on"
+                exit 1
+              fi
+              addons=$INPUT_ADDON
+              ;;
+            push) addons=$(BASE="$BEFORE" scripts/changed-addons.sh --build) ;;
+            *) addons=$(BASE="origin/$BASE_REF" scripts/changed-addons.sh --build) ;;
+          esac
+          echo "Add-ons: ${addons:-nenhum}"
+          echo "addons=$(jq -Rcs 'split("\n") | map(select(length > 0))' <<<"$addons")" >> "$GITHUB_OUTPUT"
+
+  build:
+    name: ${{ matrix.addon }}
+    needs: init
+    if: needs.init.outputs.addons != '[]'
+    permissions:
+      contents: read
+      id-token: write
+      packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        addon: ${{ fromJSON(needs.init.outputs.addons) }}
+    uses: ./.github/workflows/build-app.yaml
+    with:
+      addon: ${{ matrix.addon }}
+      publish: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish) }}
+      require-image: ${{ github.event_name != 'workflow_dispatch' }}

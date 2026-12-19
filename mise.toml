@@ -1,0 +1,25 @@
+# Ferramentas e tarefas usadas localmente e na CI (.github/workflows).
+# A CI roda as mesmas tarefas, entao `mise run lint` e `mise run check:version`
+# antes do push mostram o que o PR vai acusar.
+
+[tools]
+shellcheck = "0.12.0"
+hadolint = "2.16.1"
+"aqua:rhysd/actionlint" = "1.7.12"
+yq = "4.55.1"
+
+[tasks."lint"]
+description = "shellcheck e hadolint nos add-ons alterados (ou nos passados como argumento: mise run lint redis)"
+run = "scripts/lint-addons.sh"
+
+[tasks."lint:actions"]
+description = "actionlint nos workflows e shellcheck nos scripts da CI"
+run = ["actionlint", "shellcheck --severity=warning scripts/*.sh"]
+
+[tasks."check:version"]
+description = "Add-on alterado precisa de version nova no config.yaml e entrada no CHANGELOG.md"
+run = "scripts/check-version.sh"
+
+[tasks."changed"]
+description = "Lista os add-ons alterados em relacao a BASE (origin/main)"
+run = "scripts/changed-addons.sh"

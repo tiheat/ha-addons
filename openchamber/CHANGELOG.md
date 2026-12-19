@@ -1,0 +1,13 @@
+# Changelog
+
+## 2.11.0
+- Primeira versão: OpenChamber 2.11.0 com o servidor do OpenCode embutido,
+  na porta 3000 da rede interna dos add-ons, para publicar pelo Nginx Proxy
+  Manager atrás do Authelia, com senha própria (`ui_password`).
+- Claude Code 2.1.352 como motor do provider Claude Agent (login do
+  claude.ai), já como modelo padrão e busca na web no primeiro início.
+- Ferramentas em versões fixas pelo mise (`mise.toml`): node, bun, claude,
+  rg, fd, jq, yq, gh, ha, docker com compose, python, uv, shellcheck, shfmt,
+  hadolint e yamllint. Mais git, ssh e adb do Debian.
+- Modo controlado (padrão) e livre, como no add-on Claude Code, com as regras
+  do modo como config gerenciada do OpenCode (`/etc/opencode`).

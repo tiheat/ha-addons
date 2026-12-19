@@ -27,3 +27,21 @@ Or: **Settings → Add-ons → Add-on Store → ⋮ → Repositories** and add
 
 Add-ons are built locally on the Home Assistant host from each folder's `Dockerfile`.
 Bump `version` in the add-on's `config.yaml` to make Home Assistant offer the update.
+
+## Development
+
+Tools and checks come from [`mise.toml`](mise.toml); CI runs the same tasks.
+
+| Command | What it checks |
+| --- | --- |
+| `mise run lint` | `shellcheck` and `hadolint` on the changed add-ons (or `mise run lint redis`) |
+| `mise run check:version` | every changed add-on has a higher `version` and a `## <version>` entry in its `CHANGELOG.md` |
+| `mise run lint:actions` | `actionlint` on the workflows, `shellcheck` on `scripts/` |
+
+Docs and icons (`*.md`, `icon.png`, `logo.png`) do not count as a change: Home Assistant reads them
+from the repository, not from the image.
+
+[`builder.yaml`](.github/workflows/builder.yaml) builds the changed add-ons for amd64 and aarch64 on
+every pull request. On `main` it publishes `ghcr.io/tiheat/<folder>` for the add-ons whose
+`config.yaml` has `image`, and never overwrites a tag that already exists. Run it by hand
+(**Actions → Builder → Run workflow**) to build or publish a single add-on.

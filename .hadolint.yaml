@@ -1,0 +1,9 @@
+failure-threshold: warning
+ignored:
+  # Fixar a versao de cada pacote apt/apk quebra o build a cada atualizacao do
+  # repositorio da distro; a versao que importa e a da imagem base (FROM).
+  - DL3008
+  - DL3018
+  # Add-ons rodam como root por padrao no Home Assistant; quem precisa de outro
+  # usuario troca no run.sh (ex.: modo controlado do claude-code).
+  - DL3002

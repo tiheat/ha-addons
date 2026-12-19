@@ -13,7 +13,7 @@ RUN go get -d -v ./...
 RUN go install -v ./...
 RUN CGO_ENABLED=0 GOOS=linux go build -a -installsuffix cgo -o app .
 
-FROM alpine:latest
+FROM alpine:3.25
 LABEL maintainer="felipevm97@gmail.com"
 
 # ca-certificates: kept from the original Dockerfile (needed for outbound HTTPS)

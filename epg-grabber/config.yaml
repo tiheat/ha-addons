@@ -1,5 +1,5 @@
 name: EPG Grabber (XMLTV)
-version: "1.9.3"
+version: "1.9.4"
 slug: epg_grabber
 description: >-
   Monta um guia XMLTV a partir de uma playlist M3U: descobre qual site de

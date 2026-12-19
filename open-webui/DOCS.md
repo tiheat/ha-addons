@@ -2,7 +2,8 @@
 
 Empacota o [Open WebUI](https://github.com/open-webui/open-webui) — interface
 de chat no navegador — como add-on, a partir da imagem oficial
-`ghcr.io/open-webui/open-webui` (variante slim, sem modelos embutidos).
+`ghcr.io/open-webui/open-webui` (variante completa: modelo de embedding local
+para busca em documentos e conversão de áudio antes da transcrição).
 
 O Open WebUI não roda modelos: o texto vem do LiteLLM e as imagens do ComfyUI.
 

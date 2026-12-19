@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.14.0-4
+- Imagem completa do Open WebUI no lugar da slim. A slim não converte o áudio
+  antes de transcrever, e o modo ao vivo grava WebM com o nome
+  `recording.wav`: a transcrição pela OpenAI recusava o arquivo ("does not
+  support the format"). A completa também traz o modelo de embedding local,
+  para busca em documentos e bases de conhecimento.
+
 ## 0.14.0-3
 - O ID de cada conversa vai para o LiteLLM no cabeçalho
   `X-OpenWebUI-Session-Id`, que ele repassa como sessão ao provedor. Sem

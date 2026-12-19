@@ -1,3 +1,6 @@
+# check=skip=SecretsUsedInArgOrEnv
+# WEBUI_SECRET_KEY_FILE e o caminho do arquivo da chave, nao a chave: o BuildKit
+# acusa so pelo nome da variavel.
 FROM ghcr.io/open-webui/open-webui:v0.14.0
 
 # Dados (banco SQLite, uploads, cache de modelos de embedding e a chave

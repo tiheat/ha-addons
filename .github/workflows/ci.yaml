@@ -29,6 +29,12 @@ jobs:
       - name: Lint workflows
         run: mise run lint:actions
 
+      - name: YAML format
+        run: mise run fmt:check
+
+      - name: Add-on config (Supervisor schema)
+        run: mise run lint:config
+
       - name: Lint changed add-ons
         run: mise run lint
         env:

@@ -1,4 +1,4 @@
-FROM ghcr.io/dispatcharr/dispatcharr:latest
+FROM ghcr.io/dispatcharr/dispatcharr:0.34.1
 
 # Modo all-in-one: nginx, postgres, redis e celery sobem dentro do proprio
 # container. O Home Assistant ja monta um volume persistente em /data, que e

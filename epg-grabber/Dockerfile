@@ -1,4 +1,6 @@
-FROM ghcr.io/iptv-org/epg:master
+# O upstream nao publica versoes, so a branch master: o digest fixa o que
+# esta sendo usado, e a atualizacao vira uma mudanca explicita.
+FROM ghcr.io/iptv-org/epg:master@sha256:e147b2fb5783f6ad1eac14e63b085c739cdb3332febd9c7d97379bda0679b299
 
 # Estas ENV so valem como default/fallback: dentro do Home Assistant, a aba
 # Configuration do add-on (config.yaml -> options) manda mais — o

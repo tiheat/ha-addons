@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.4
+- Imagem base fixada pelo digest da `iptv-org/epg:master` atual: o upstream
+  não publica versões, e sem o digest cada rebuild pegava um master diferente.
+
 ## 1.9.3
 - Installed from the `tiheat/ha-addons` GitHub repository instead of `/addons`:
   the default `playlist_url` now points to `08ac8ee6-dispatcharr`, the

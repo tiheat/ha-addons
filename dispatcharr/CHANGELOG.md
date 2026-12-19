@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.2
+- Imagem base fixada em `dispatcharr:0.34.1` (o mesmo digest do `latest`
+  atual) em vez de `latest`: a mesma versão sempre gera a mesma imagem.
+
 ## 1.2.1
 - Add trusted proxies for internal environments
 

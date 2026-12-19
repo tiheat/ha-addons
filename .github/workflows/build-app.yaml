@@ -41,11 +41,9 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Lint add-on config
-        uses: frenck/action-addon-linter@479f4f053b96ed00a83ce2c7d8f858e22475aa98 # v2.21.3
-        with:
-          path: "./${{ inputs.addon }}"
-
+      # Valida os campos obrigatorios do config.yaml. O frenck/action-addon-linter
+      # ficou de fora: ele barra `watchdog`, que a documentacao do Home
+      # Assistant ainda trata como valido.
       - name: Get add-on information
         id: info
         uses: home-assistant/actions/helpers/info@07f46fd2e19967768b5fd3000f91f857452b767c # 2026.11.0

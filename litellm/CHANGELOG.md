@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.113.3-3
+- Imagem pronta no GHCR (`ghcr.io/tiheat/litellm`), publicada pelo CI: o Home
+  Assistant baixa a imagem em vez de compilar o add-on no host.
+
 ## 1.113.3-2
 - Corrige a atualização para 1.113.3-1, que não iniciava ("expected a URL"):
   `public_url` e `sso_issuer` não têm mais valor padrão vazio.

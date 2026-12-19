@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.314.6
+- Imagem pronta no GHCR (`ghcr.io/tiheat/claude-code`), publicada pelo CI: o Home
+  Assistant baixa a imagem em vez de compilar o add-on no host.
+
 ## 2.1.314.5
 - `adb` (android-tools) e CLI `docker` (com `docker compose`) disponíveis
   para o Claude.

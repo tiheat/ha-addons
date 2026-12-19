@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.39.28-3
+- Imagem pronta no GHCR (`ghcr.io/tiheat/authelia`), publicada pelo CI: o Home
+  Assistant baixa a imagem em vez de compilar o add-on no host.
+
 ## 4.39.28-2
 
 - Provedor OpenID Connect: quando o `configuration.yml` tem a seção

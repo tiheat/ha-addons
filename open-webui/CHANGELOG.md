@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.14.0-5
+- Imagem pronta no GHCR (`ghcr.io/tiheat/open-webui`), publicada pelo CI: o Home
+  Assistant baixa a imagem em vez de compilar o add-on no host.
+
 ## 0.14.0-4
 - Imagem completa do Open WebUI no lugar da slim. A slim não converte o áudio
   antes de transcrever, e o modo ao vivo grava WebM com o nome

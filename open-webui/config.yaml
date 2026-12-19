@@ -1,10 +1,11 @@
 name: Open WebUI
-version: "0.14.0-4"
+version: "0.14.0-5"
 slug: open-webui
 description: >-
   Chat no navegador para os modelos do LiteLLM, com geracao de imagens pelo
   ComfyUI e login pelo Authelia (OpenID Connect).
 url: https://github.com/open-webui/open-webui
+image: ghcr.io/tiheat/open-webui
 arch:
   - amd64
   - aarch64

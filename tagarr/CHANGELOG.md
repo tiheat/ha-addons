@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2
+- Imagem pronta no GHCR (`ghcr.io/tiheat/tagarr`), publicada pelo CI: o Home
+  Assistant baixa a imagem em vez de compilar o add-on no host.
+
 ## 0.2.1
 - Reconhece "BR" como palavra isolada no nome de faixas em portugues (ex.:
   `Portuguese [BR]`, `Português (BR)`) como indicacao de pt-BR.

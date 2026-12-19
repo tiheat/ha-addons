@@ -1,0 +1,4 @@
+# `export VAR="$(option x)"` e o estilo dos run.sh: com `set -e`, separar a
+# atribuicao faria o script abortar quando o comando falha, o que muda o
+# comportamento atual.
+disable=SC2155

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.4
+- Imagem pronta no GHCR (`ghcr.io/tiheat/br-torrent-indexer`), publicada pelo CI: o Home
+  Assistant baixa a imagem em vez de compilar o add-on no host.
+
 ## 1.0.3
 - Imagem final fixada em `alpine:3.25` (a mesma do `latest` atual) em vez de
   `alpine:latest`.

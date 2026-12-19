@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.5
+- Imagem pronta no GHCR (`ghcr.io/tiheat/epg-grabber`), publicada pelo CI: o Home
+  Assistant baixa a imagem em vez de compilar o add-on no host.
+
 ## 1.9.4
 - Imagem base fixada pelo digest da `iptv-org/epg:master` atual: o upstream
   não publica versões, e sem o digest cada rebuild pegava um master diferente.

@@ -25,8 +25,13 @@ Custom Home Assistant add-ons, previously kept as local add-ons in `/addons`.
 Or: **Settings → Add-ons → Add-on Store → ⋮ → Repositories** and add
 `https://github.com/tiheat/ha-addons`.
 
-Add-ons are built locally on the Home Assistant host from each folder's `Dockerfile`.
-Bump `version` in the add-on's `config.yaml` to make Home Assistant offer the update.
+Home Assistant pulls each add-on as a prebuilt image from `ghcr.io/tiheat/<folder>` (amd64 and
+aarch64), built by CI from the folder's `Dockerfile`. Bump `version` in the add-on's `config.yaml`
+to make Home Assistant offer the update: it is also the image tag.
+
+Publish the image before the version bump reaches `main` (**Actions → Builder → Run workflow** on
+the pull request branch, with *publish*), so Home Assistant never offers a version it cannot pull.
+The build on `main` skips tags that already exist.
 
 ## Development
 

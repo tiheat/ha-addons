@@ -1,5 +1,5 @@
 name: OpenChamber
-version: "2.11.0"
+version: "2.11.0-1"
 slug: openchamber
 description: >-
   OpenChamber (interface web do OpenCode) sempre ligado no Home Assistant,
@@ -7,6 +7,7 @@ description: >-
   Nginx Proxy Manager atras do Authelia. Modo controlado impede alteracoes
   nas configuracoes.
 url: https://docs.openchamber.dev
+image: ghcr.io/tiheat/openchamber
 arch:
   - amd64
   - aarch64

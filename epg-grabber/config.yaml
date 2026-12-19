@@ -1,5 +1,5 @@
 name: EPG Grabber (XMLTV)
-version: "1.9.4"
+version: "1.9.5"
 slug: epg_grabber
 description: >-
   Monta um guia XMLTV a partir de uma playlist M3U: descobre qual site de
@@ -7,6 +7,7 @@ description: >-
   vez por dia e publica o guide.xml por HTTP para o Dispatcharr, o Jellyfin ou
   qualquer cliente que leia XMLTV.
 url: https://github.com/iptv-org/epg
+image: ghcr.io/tiheat/epg-grabber
 arch:
   - amd64
   - aarch64

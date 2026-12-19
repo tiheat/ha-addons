@@ -1,8 +1,9 @@
 name: "Torrent Indexer"
-version: "1.0.3"
+version: "1.0.4"
 slug: "torrent_indexer"
 description: "felipemarinho97/torrent-indexer with bundled Redis"
 url: "https://github.com/felipemarinho97/torrent-indexer"
+image: ghcr.io/tiheat/br-torrent-indexer
 arch:
   - amd64
   - aarch64

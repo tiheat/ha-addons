@@ -1,11 +1,12 @@
 name: Yamtrack
-version: "0.26.3-1"
+version: "0.26.3-2"
 slug: yamtrack
 description: >-
   Rastreador de midia self-hosted: filmes, series, animes, mangas, jogos,
   livros e quadrinhos, com historico, notas, calendario de lancamentos e
   importacao do Trakt, Simkl, MyAnimeList, AniList e outros.
 url: https://github.com/FuzzyGrim/Yamtrack
+image: ghcr.io/tiheat/yamtrack
 arch:
   - amd64
   - aarch64

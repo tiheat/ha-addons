@@ -1,5 +1,5 @@
 name: Dispatcharr
-version: "1.2.2"
+version: "1.2.3"
 slug: dispatcharr
 description: >-
   Central de IPTV: importa playlists M3U e guias XMLTV, organiza os canais,
@@ -7,6 +7,7 @@ description: >-
   XMLTV ou Xtream Codes — com proxy de stream, failover entre fontes e
   estatisticas de uso.
 url: https://github.com/Dispatcharr/Dispatcharr
+image: ghcr.io/tiheat/dispatcharr
 arch:
   - amd64
   - aarch64

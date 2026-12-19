@@ -1,11 +1,12 @@
 name: Tagarr
-version: "0.2.1"
+version: "0.2.2"
 slug: tagarr
 description: >-
   Corrige a etiqueta de idioma de legendas e audios em portugues do Brasil
   marcados como portugues generico em MKVs, por webhook do Sonarr/Radarr, para
   que Bazarr, Lingarr e Jellyfin os reconhecam como pt-BR.
 url: https://github.com/tiheat/ha-addons/tree/main/tagarr
+image: ghcr.io/tiheat/tagarr
 arch:
   - amd64
   - aarch64

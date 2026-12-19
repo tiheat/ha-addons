@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.0-3
+- Imagem pronta no GHCR (`ghcr.io/tiheat/lingarr`), publicada pelo CI: o Home
+  Assistant baixa a imagem em vez de compilar o add-on no host.
+- `run.sh`: aviso do shellcheck silenciado no JSON de `SERVICE_TYPE`.
+
 ## 1.5.0-2
 - Opção `concurrent_jobs` (padrão 2, antes fixo em 1): a varredura da automação
   deixa de bloquear as traduções enquanto extrai as legendas.

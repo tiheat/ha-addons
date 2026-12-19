@@ -1,11 +1,12 @@
 name: Cleanuparr
-version: "2.11.3"
+version: "2.11.3-1"
 slug: cleanuparr
 description: >-
   Remove downloads travados, indesejados e orfaos do Sonarr, Radarr e do
   qBittorrent, com acesso a midia do Home Assistant para limpar os arquivos
   que nenhum *arr usa mais.
 url: https://github.com/Cleanuparr/Cleanuparr
+image: ghcr.io/tiheat/cleanuparr
 arch:
   - amd64
   - aarch64

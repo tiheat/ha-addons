@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.11.0-1
+- Imagem pronta no GHCR (`ghcr.io/tiheat/openchamber`), publicada pelo CI: o Home
+  Assistant baixa a imagem em vez de compilar o add-on no host.
+
 ## 2.11.0
 - Primeira versão: OpenChamber 2.11.0 com o servidor do OpenCode embutido,
   na porta 3000 da rede interna dos add-ons, para publicar pelo Nginx Proxy

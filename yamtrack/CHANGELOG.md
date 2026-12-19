@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.26.3-2
+- Imagem pronta no GHCR (`ghcr.io/tiheat/yamtrack`), publicada pelo CI: o Home
+  Assistant baixa a imagem em vez de compilar o add-on no host.
+
 ## 0.26.3-1
 - Opção `steam_api_key` (opcional, mascarada na UI) para a importação da Steam.
 

@@ -1,11 +1,12 @@
 name: Authelia
-version: "4.39.28-2"
+version: "4.39.28-3"
 slug: authelia
 description: >-
   Portal de login unico (SSO) com passkey para os servicos publicados pelo
   Nginx Proxy Manager, via forward auth, e provedor OpenID Connect para apps
   com login proprio (ex.: LiteLLM).
 url: https://github.com/authelia/authelia
+image: ghcr.io/tiheat/authelia
 arch:
   - amd64
   - aarch64

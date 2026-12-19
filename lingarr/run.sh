@@ -54,6 +54,8 @@ if [ -n "$ENDPOINT" ]; then
   else
     export USE_BATCH_TRANSLATION=false
   fi
+  # SERVICE_TYPE e um JSON literal para o Lingarr, nao argumentos de shell.
+  # shellcheck disable=SC2089,SC2090
   if [ "$(option fallback_google)" = "true" ]; then
     export SERVICE_TYPE='["localai","google"]'
   else

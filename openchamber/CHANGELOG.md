@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.11.0-2
+- Serena 2.1.0 (`serena`, pelo mise) para usar como MCP de código no
+  OpenCode. Os language servers que ele baixa ficam em `/data/home/.serena`.
+
 ## 2.11.0-1
 - Imagem pronta no GHCR (`ghcr.io/tiheat/openchamber`), publicada pelo CI: o Home
   Assistant baixa a imagem em vez de compilar o add-on no host.

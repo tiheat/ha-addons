@@ -1,0 +1,50 @@
+# Ferramentas da imagem, instaladas no build com `mise install --system`
+# (/usr/local/share/mise/installs, somente leitura em runtime). Este arquivo
+# vira a config de sistema do mise (/etc/mise/config.toml): vale para todos os
+# usuarios e qualquer projeto pode somar as suas por cima.
+#
+# Atualizar: troque a versao aqui e suba a `version` do config.yaml.
+# Para o OpenChamber, a versao do add-on segue a dele (<openchamber>.<n>).
+
+[tools]
+# Runtime e servidor. O OpenChamber traz o servidor do OpenCode embutido
+# (roda no mesmo Node); por isso nao ha `opencode` aqui.
+node = "24.24.0"
+bun = "1.4.5"
+"npm:@openchamber/web" = "2.11.0"
+
+# Claude Code: motor do provider claude-agent do OpenCode (login do claude.ai).
+claude = "2.1.352"
+
+# Busca e dados
+ripgrep = "16.0.0"
+fd = "10.5.2"
+jq = "1.8.2"
+yq = "4.55.1"
+
+# Git hosts e Home Assistant
+gh = "2.108.0"
+"github:home-assistant/cli" = { version = "6.1.1", bin = "ha" }
+
+# Docker do host (socket via docker_api). O compose vira plugin da CLI no
+# Dockerfile.
+docker-cli = "29.10.2"
+docker-compose = "5.8.1"
+
+# Python
+python = "3.13.18"
+uv = "0.14.0"
+
+# Lint dos scripts, Dockerfiles e YAML dos add-ons
+shellcheck = "0.12.0"
+shfmt = "3.15.0"
+hadolint = "2.16.1"
+"pipx:yamllint" = "1.38.0"
+
+[settings]
+# Nada e baixado fora do build: versoes so mudam por aqui.
+auto_install = false
+exec_auto_install = false
+not_found_auto_install = false
+task.run_auto_install = false
+pipx.uvx = true

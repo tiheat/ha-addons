@@ -1,0 +1,78 @@
+name: OpenChamber
+version: "2.11.0"
+slug: openchamber
+description: >-
+  OpenChamber (interface web do OpenCode) sempre ligado no Home Assistant,
+  com o Claude Code como motor (assinatura do claude.ai). Publicado pelo
+  Nginx Proxy Manager atras do Authelia. Modo controlado impede alteracoes
+  nas configuracoes.
+url: https://docs.openchamber.dev
+arch:
+  - amd64
+  - aarch64
+init: false
+startup: application
+boot: auto
+
+# O banco SQLite do OpenCode fica em /data; com backup "cold" o add-on para
+# durante o backup e o banco sai consistente.
+backup: cold
+
+# Sem porta publicada no host nem ingress (o OpenChamber nao funciona em
+# subcaminho): responde na rede interna dos add-ons, em
+# http://08ac8ee6-openchamber:3000, e e publicado pelo Nginx Proxy Manager com
+# WebSockets e o snippet do Authelia (veja DOCS.md).
+ports:
+  3000/tcp: null
+ports_description:
+  3000/tcp: Interface web do OpenChamber (HTTP)
+
+# Montagens. Todas sao rw no Docker, mas no modo controlado tudo roda como o
+# usuario sem privilegios `openchamber` (uid 1000) e os arquivos sao do root
+# com permissao 644: ele le, mas nao grava. No modo livre roda como root.
+#   /homeassistant  -> configuracao do Home Assistant (/config no host)
+#   /addon_configs  -> configuracoes de todos os add-ons
+#   /share          -> pasta compartilhada
+#   /media          -> midia. Sempre montada; so liberada com media_access.
+map:
+  - homeassistant_config:rw
+  - all_addon_configs:rw
+  - share:rw
+  - media:rw
+
+# Token do Supervisor (API do Core e do Supervisor e a CLI `ha`). So e
+# entregue no modo livre.
+homeassistant_api: true
+hassio_api: true
+hassio_role: manager
+
+# Docker do host (/run/docker.sock) para a CLI `docker`. O Supervisor so monta
+# o socket com o "Modo de protecao" do add-on desligado; o socket e do root,
+# entao so o modo livre usa.
+docker_api: true
+
+# Dispositivos USB (/dev/bus/usb) para o `adb` por cabo (modo livre).
+usb: true
+
+# controlled_mode: ligado, tudo roda sem privilegios, so le as configuracoes
+#   (HA, add-ons, /share) e nao recebe o token do Supervisor. Desligado, roda
+#   como root com acesso total. Reinicie o add-on depois de mudar.
+# media_access: libera /media com o mesmo acesso das outras pastas.
+# ui_password: senha da interface (obrigatoria, alem do Authelia: a porta 3000
+#   e alcancavel por qualquer add-on da rede interna).
+# trusted_proxies: enderecos/CIDRs do proxy reverso, para o OpenChamber ler o
+#   IP real do X-Forwarded-For (o padrao cobre a rede interna dos add-ons,
+#   onde esta o Nginx Proxy Manager).
+# public_url: endereco publico (ex.: https://openchamber.example.com), usado
+#   nos links de pareamento e QR codes.
+options:
+  controlled_mode: true
+  media_access: false
+  ui_password: ""
+  trusted_proxies: 172.30.32.0/23
+schema:
+  controlled_mode: bool
+  media_access: bool
+  ui_password: password
+  trusted_proxies: str?
+  public_url: url?

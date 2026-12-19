@@ -1,5 +1,5 @@
 name: Redis
-version: "8.12.2-1"
+version: "8.12.2-2"
 slug: redis
 description: >-
   Redis (cache em memoria) para os outros add-ons, como o cache de respostas

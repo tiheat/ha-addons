@@ -1,5 +1,8 @@
 # Changelog
 
+## 8.12.2-2
+- Ícone e logo do add-on (símbolo da Redis do Simple Icons, CC0).
+
 ## 8.12.2-1
 - O log de início mostrava `persistence` em branco quando a opção estava
   desligada (o comportamento já estava certo).

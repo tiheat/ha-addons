@@ -41,6 +41,11 @@ shfmt = "3.15.0"
 hadolint = "2.16.1"
 "pipx:yamllint" = "1.38.0"
 
+# MCP de codigo (navegacao e edicao simbolica), usado no opencode.json como
+# `serena start-mcp-server`. Os language servers que ele baixa ficam em
+# $HOME/.serena (persistente).
+"pipx:serena-agent" = "2.1.0"
+
 [settings]
 # Nada e baixado fora do build: versoes so mudam por aqui.
 auto_install = false

@@ -38,7 +38,7 @@ else
   PERSISTENCE="appendonly no
 save \"\""
   # Left over from when persistence was on; Redis would load it on start.
-  rm -rf "$DATA_DIR"/*
+  rm -rf "${DATA_DIR:?}"/*
 fi
 
 # The image's entrypoint only fixes permissions when the data dir holds nothing

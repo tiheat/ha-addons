@@ -1,11 +1,12 @@
 name: Redis
-version: "8.12.2-2"
+version: "8.12.2-3"
 slug: redis
 description: >-
   Redis (cache em memoria) para os outros add-ons, como o cache de respostas
   do LiteLLM. Com senha, limite de memoria e os modulos do Redis 8 (busca
   vetorial para o cache semantico).
 url: https://github.com/redis/redis
+image: ghcr.io/tiheat/redis
 arch:
   - amd64
   - aarch64

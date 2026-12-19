@@ -1,5 +1,9 @@
 # Changelog
 
+## 8.12.2-3
+- Imagem pronta no GHCR (`ghcr.io/tiheat/redis`), publicada pelo CI: o Home
+  Assistant baixa a imagem em vez de compilar o add-on no host.
+
 ## 8.12.2-2
 - Ícone e logo do add-on (símbolo da Redis do Simple Icons, CC0).
 

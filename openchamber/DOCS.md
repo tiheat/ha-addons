@@ -141,6 +141,7 @@ sistema em `/etc/mise/config.toml`):
 | Docker | `docker`, `docker compose` |
 | Python | `python` 3.13, `uv` (`uvx`) |
 | Lint | `shellcheck`, `shfmt`, `hadolint`, `yamllint` |
+| MCP | `serena` (MCP de código; configure em `opencode.json` com `serena start-mcp-server --context=ide --project-from-cwd`) |
 
 Do sistema (Debian): `git`, `ssh`, `adb`, `sqlite3`, `curl`.
 

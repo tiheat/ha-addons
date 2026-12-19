@@ -1,4 +1,4 @@
-FROM ghcr.io/open-webui/open-webui:v0.14.0-slim
+FROM ghcr.io/open-webui/open-webui:v0.14.0
 
 # Dados (banco SQLite, uploads, cache de modelos de embedding e a chave
 # secreta) no volume persistente /data do add-on, que entra nos backups.

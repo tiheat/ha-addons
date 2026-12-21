@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.0-4
+- Opção `ollama_api_key` (padrão vazia): enviada ao endpoint como
+  `LOCAL_AI_API_KEY`, permitindo usar um endpoint compatível com OpenAI que
+  exige chave, como o LiteLLM (`http://08ac8ee6-litellm:4000/v1/chat/completions`).
+  Vazia, o comportamento continua o mesmo (sem chave).
+
 ## 1.5.0-3
 - Imagem pronta no GHCR (`ghcr.io/tiheat/lingarr`), publicada pelo CI: o Home
   Assistant baixa a imagem em vez de compilar o add-on no host.

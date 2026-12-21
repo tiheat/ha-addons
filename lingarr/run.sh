@@ -49,6 +49,7 @@ ENDPOINT=$(option ollama_endpoint)
 if [ -n "$ENDPOINT" ]; then
   export LOCAL_AI_ENDPOINT="$ENDPOINT"
   export_if_set LOCAL_AI_MODEL ollama_model
+  export_if_set LOCAL_AI_API_KEY ollama_api_key
   if [ "$(option batch_translation)" = "true" ]; then
     export USE_BATCH_TRANSLATION=true
   else

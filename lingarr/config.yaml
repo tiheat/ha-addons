@@ -1,5 +1,5 @@
 name: Lingarr
-version: "1.5.0-3"
+version: "1.5.0-4"
 slug: lingarr
 description: >-
   Traduz legendas automaticamente para Sonarr e Radarr: extrai a legenda
@@ -33,12 +33,15 @@ watchdog: tcp://[HOST]:[PORT:9876]
 
 # sonarr_* / radarr_*: endereco interno e chave de API (Settings > General).
 #   Vazios, a integracao fica para ser configurada na interface do Lingarr.
-# ollama_endpoint / ollama_model: servico "localai" (API compativel com OpenAI)
-#   usado para traduzir. Com o endpoint vazio, os servicos de traducao sao
-#   configurados na interface; preenchido, a lista de servicos e recriada a
-#   cada inicio (o Ollama como principal).
-# fallback_google: adiciona o Google Translate como reserva quando o Ollama
-#   falha (ex.: PC desligado).
+# ollama_endpoint / ollama_model / ollama_api_key: servico "localai" (API
+#   compativel com OpenAI) usado para traduzir, como o Ollama ou um endpoint
+#   como o LiteLLM (ex.: http://08ac8ee6-litellm:4000/v1/chat/completions).
+#   Com o endpoint vazio, os servicos de traducao sao configurados na
+#   interface; preenchido, a lista de servicos e recriada a cada inicio (o
+#   "localai" como principal). ollama_api_key vira LOCAL_AI_API_KEY (chave
+#   de API opcional do endpoint); vazia, nenhuma chave e enviada.
+# fallback_google: adiciona o Google Translate como reserva quando o servico
+#   de traducao falha (ex.: PC desligado).
 # batch_translation: traduz em lotes (mais rapido, mas modelos pequenos as vezes
 #   quebram o JSON do lote e o episodio falha). Desligado, traduz uma fala por
 #   vez com contexto.
@@ -53,6 +56,7 @@ options:
   radarr_api_key: ""
   ollama_endpoint: ""
   ollama_model: ""
+  ollama_api_key: ""
   fallback_google: false
   batch_translation: false
   concurrent_jobs: 2
@@ -65,6 +69,7 @@ schema:
   radarr_api_key: password?
   ollama_endpoint: url?
   ollama_model: str?
+  ollama_api_key: password?
   fallback_google: bool
   batch_translation: bool
   concurrent_jobs: int(1,4)

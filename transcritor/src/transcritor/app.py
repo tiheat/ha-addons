@@ -108,12 +108,20 @@ class TranscritorApp:
             self.publisher.publish_state(
                 FALA_TOPIC,
                 build_fala_payload(
-                    latest["texto"], latest["h"], latest["camera"], latest["dia"]
+                    latest["texto"],
+                    latest["h"],
+                    latest["camera"],
+                    latest["dia"],
+                    event_id=latest.get("event_id"),
+                    frigate_ui_url=self.config.frigate_ui_url,
                 ),
             )
         week_falas = self.db.falas_since(since)
         self.publisher.publish_state(
-            FALAS_SEMANA_TOPIC, build_falas_semana_payload(week_falas, today)
+            FALAS_SEMANA_TOPIC,
+            build_falas_semana_payload(
+                week_falas, today, self.config.frigate_ui_url
+            ),
         )
         resumos = self.db.list_resumos(since)
         if resumos:

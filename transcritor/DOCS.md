@@ -36,6 +36,7 @@ compatíveis com o contrato antigo do nitro5.
 | `stt_model` | `transcricao` | alias/modelo para `/v1/audio/transcriptions` |
 | `llm_model` | `falas-llm` | alias/modelo para `/v1/chat/completions` |
 | `frigate_url` | `http://ccab4aaf-frigate:5000` | URL base do Frigate |
+| `frigate_ui_url` | `https://frigate.home.tieuil.com.br` | URL pública da interface do Frigate, usada nos links dos eventos (vazio usa o padrão) |
 | `cameras` | `entrada_esquerda,entrada_direita` | câmeras separadas por vírgula |
 | `mqtt_host` | vazio | host do MQTT (vazio = descobre pelo Supervisor) |
 | `mqtt_port` | `1883` | porta do MQTT |
@@ -93,11 +94,25 @@ add-on publica `online` e as configs de discovery em
 | Tópico | Payload |
 | --- | --- |
 | `transcritor/status` | `online` / `offline` |
-| `transcritor/fala` | `{"texto": "...", "h": "HH:MM", "cam": "camera", "dia": "YYYY-MM-DD"}` |
-| `transcritor/falas_semana` | `{"total": N, "dias": {"YYYY-MM-DD": [{"h": "HH:MM", "cam": "camera", "t": "..."}]}}` — 7 dias locais (hoje e 6 anteriores, inclusive vazios, em ordem crescente) |
+| `transcritor/fala` | `{"texto": "...", "h": "HH:MM", "cam": "camera", "dia": "YYYY-MM-DD", "id": "event_id", "url": "<frigate_ui_url>/explore?event_id=<event_id>"}` — `id`/`url` omitidos se a fala não tiver `event_id` |
+| `transcritor/falas_semana` | `{"total": N, "dias": {"YYYY-MM-DD": [{"h": "HH:MM", "cam": "camera", "t": "...", "id": "event_id", "url": "<frigate_ui_url>/explore?event_id=<event_id>"}]}}` — 7 dias locais (hoje e 6 anteriores, inclusive vazios, em ordem crescente); `id`/`url` omitidos em falas antigas sem `event_id` |
 | `transcritor/resumo` | `{"dia": "YYYY-MM-DD", "resumo": "...", "falas": N}` — último resumo gerado |
 | `transcritor/resumos` | `{"resumos": [{"dia": "YYYY-MM-DD", "resumo": "...", "falas": N}]}` — últimos 7 dias, dia decrescente |
 | `transcritor/fofoca` | `{"dia": "YYYY-MM-DD", "manchete": "...", "chamada": "...", "materias": N, "falas": N, "texto": "..."}` — `dia` é o dia coberto (o anterior) |
+
+No dashboard, use `attributes.dias` do sensor `falas_semana` para listar as falas
+e abrir o evento no Frigate, por exemplo:
+
+```yaml
+type: markdown
+content: >
+  {% for f in state_attr('sensor.falas_semana', 'dias')[now().date()|string] %}
+  [{{ f.h }} {{ f.cam }}: {{ f.t }}]({{ f.url }})
+  {% endfor %}
+```
+
+O link é montado com `frigate_ui_url` + `/explore?event_id=<id url-encoded>`
+(ex.: `https://frigate.home.tieuil.com.br/explore?event_id=1797869961.257696-gye61s`).
 
 ## Dados e backup
 

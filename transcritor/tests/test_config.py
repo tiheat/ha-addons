@@ -24,6 +24,7 @@ def test_load_defaults_and_env_overrides(tmp_path, monkeypatch):
     assert config.stt_model == "transcricao"
     assert config.llm_model == "falas-llm"
     assert config.frigate_url == "http://ccab4aaf-frigate:5000"
+    assert config.frigate_ui_url == "https://frigate.home.tieuil.com.br"
     assert config.cameras == ("entrada_esquerda", "entrada_direita")
     assert config.mqtt_host == ""
     assert config.mqtt_port == 1883
@@ -72,6 +73,7 @@ def test_overrides_and_cameras(tmp_path):
             "mqtt_port": 1884,
             "litellm_url": "http://lite:4000/",
             "frigate_url": "http://frigate:5000/",
+            "frigate_ui_url": "https://frigate.exemplo.com.br/",
         },
     )
     config = load_config(path)
@@ -87,6 +89,12 @@ def test_overrides_and_cameras(tmp_path):
     assert config.mqtt_port == 1884
     assert config.litellm_url == "http://lite:4000"
     assert config.frigate_url == "http://frigate:5000"
+    assert config.frigate_ui_url == "https://frigate.exemplo.com.br"
+
+
+def test_frigate_ui_url_vazia_usa_default(tmp_path):
+    path = _write(tmp_path, {"litellm_key": "k", "frigate_ui_url": ""})
+    assert load_config(path).frigate_ui_url == "https://frigate.home.tieuil.com.br"
 
 
 @pytest.mark.parametrize(

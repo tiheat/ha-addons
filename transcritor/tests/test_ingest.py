@@ -81,15 +81,29 @@ def test_evento_ok_insere_fala_e_publica(setup):
     start_local = datetime.fromtimestamp(NOW - 100, tz=ZoneInfo("America/Bahia"))
     dia = start_local.date().isoformat()
     h = start_local.strftime("%H:%M")
+    url = "https://frigate.home.tieuil.com.br/explore?event_id=e1"
     assert env.publisher.by_topic(FALA_TOPIC) == [
-        {"texto": "Bom dia, pessoal!", "h": h, "cam": "entrada_esquerda", "dia": dia}
+        {
+            "texto": "Bom dia, pessoal!",
+            "h": h,
+            "cam": "entrada_esquerda",
+            "dia": dia,
+            "id": "e1",
+            "url": url,
+        }
     ]
     semana = env.publisher.by_topic(FALAS_SEMANA_TOPIC)
     assert len(semana) == 1
     assert semana[0]["total"] == 1
     assert list(semana[0]["dias"]) == week_days(start_local.date())
     assert semana[0]["dias"][dia] == [
-        {"h": h, "cam": "entrada_esquerda", "t": "Bom dia, pessoal!"}
+        {
+            "h": h,
+            "cam": "entrada_esquerda",
+            "t": "Bom dia, pessoal!",
+            "id": "e1",
+            "url": url,
+        }
     ]
     falas = env.db.falas_for_dia(dia)
     assert len(falas) == 1

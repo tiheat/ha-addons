@@ -17,6 +17,7 @@ Custom Home Assistant add-ons, previously kept as local add-ons in `/addons`.
 | LiteLLM (gateway de IA com Postgres embutido) | [`litellm`](litellm) | [BerriAI/litellm](https://github.com/BerriAI/litellm) |
 | Open WebUI (chat com LiteLLM e ComfyUI, login pelo Authelia) | [`open-webui`](open-webui) | [open-webui/open-webui](https://github.com/open-webui/open-webui) |
 | Redis (cache para o LiteLLM e outros add-ons) | [`redis`](redis) | [redis/redis](https://github.com/redis/redis) |
+| Transcritor (falas do Frigate, resumo e Fofoca via LiteLLM) | [`transcritor`](transcritor) | — |
 
 ## Installation
 

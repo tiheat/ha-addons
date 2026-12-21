@@ -1,0 +1,78 @@
+name: Transcritor
+version: "0.1.0"
+slug: transcritor
+description: >-
+  Transcreve falas captadas pelo Frigate (eventos de audio speech) com o STT do
+  LiteLLM, resume o dia e escreve a fofoca do portao no estilo jornal popular,
+  publicando sensores MQTT para o Home Assistant.
+url: https://github.com/tiheat/ha-addons/tree/main/transcritor
+image: ghcr.io/tiheat/transcritor
+arch:
+  - amd64
+  - aarch64
+init: false
+startup: application
+boot: auto
+
+# O banco SQLite fica em /data/transcritor.db; com backup "cold" o add-on para
+# durante o backup e o banco sai consistente.
+backup: cold
+
+# O broker MQTT vem do servico MQTT do Home Assistant (descoberto pela API do
+# Supervisor quando mqtt_host fica vazio).
+services:
+  - mqtt:want
+
+# litellm_key: chave do LiteLLM (obrigatoria para STT e LLM).
+# cameras: cameras do Frigate separadas por virgula.
+# summary_time/fofoca_time: horarios locais (HH:MM) do resumo diario e da
+#   fofoca do dia anterior.
+# stt_use_languages: true envia languages[]=pt (gpt-transcribe); false envia
+#   language=pt (compatibilidade com mini-transcribe).
+# trim_silence: extrai mp3 16k mono e remove silencios com silenceremove.
+# shadow_mode: processa Frigate/STT e grava no banco, sem conectar nem
+#   publicar no MQTT (testes locais).
+options:
+  litellm_url: http://08ac8ee6-litellm:4000
+  litellm_key: ""
+  stt_model: transcricao
+  llm_model: falas-llm
+  frigate_url: http://ccab4aaf-frigate:5000
+  cameras: entrada_esquerda,entrada_direita
+  mqtt_host: ""
+  mqtt_port: 1883
+  mqtt_username: ""
+  mqtt_password: ""
+  timezone: America/Bahia
+  summary_time: "23:55"
+  fofoca_time: "08:00"
+  poll_seconds: 10
+  initial_lookback_minutes: 10
+  dedup_similarity: 0.82
+  dedup_window_seconds: 120
+  stt_use_languages: true
+  stt_prompt: ""
+  trim_silence: true
+  shadow_mode: false
+schema:
+  litellm_url: url
+  litellm_key: password
+  stt_model: str
+  llm_model: str
+  frigate_url: url
+  cameras: str
+  mqtt_host: str?
+  mqtt_port: port
+  mqtt_username: str?
+  mqtt_password: password?
+  timezone: str
+  summary_time: str
+  fofoca_time: str
+  poll_seconds: int(5,3600)
+  initial_lookback_minutes: int(1,10080)
+  dedup_similarity: float(0,1)
+  dedup_window_seconds: int(0,86400)
+  stt_use_languages: bool
+  stt_prompt: str?
+  trim_silence: bool
+  shadow_mode: bool

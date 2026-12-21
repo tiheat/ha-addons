@@ -1,0 +1,13 @@
+# Ferramentas da imagem, instaladas no build com `mise install --system`
+# (/usr/local/share/mise/installs, somente leitura em runtime). Este arquivo
+# vira a config de sistema do mise (/etc/mise/config.toml).
+[tools]
+python = "3.13.18"
+uv = "0.14.0"
+
+[settings]
+# Nada e baixado fora do build: versoes so mudam por aqui.
+auto_install = false
+exec_auto_install = false
+not_found_auto_install = false
+task.run_auto_install = false

@@ -15,6 +15,7 @@ DEFAULTS: dict[str, object] = {
     "stt_model": "transcricao",
     "llm_model": "falas-llm",
     "frigate_url": "http://ccab4aaf-frigate:5000",
+    "frigate_ui_url": "https://frigate.home.tieuil.com.br",
     "cameras": "entrada_esquerda,entrada_direita",
     "mqtt_host": "",
     "mqtt_port": 1883,
@@ -51,6 +52,7 @@ class Config:
     stt_model: str
     llm_model: str
     frigate_url: str
+    frigate_ui_url: str
     cameras: tuple[str, ...]
     mqtt_host: str
     mqtt_port: int
@@ -194,12 +196,18 @@ def load_config(path: str | os.PathLike[str] | None = None) -> Config:
     if not 1 <= mqtt_port <= 65535:
         raise ConfigError("mqtt_port invalida")
 
+    frigate_ui_url = (
+        _as_str(values["frigate_ui_url"], "frigate_ui_url").rstrip("/")
+        or str(DEFAULTS["frigate_ui_url"])
+    )
+
     return Config(
         litellm_url=_as_str(values["litellm_url"], "litellm_url").rstrip("/"),
         litellm_key=litellm_key,
         stt_model=_as_str(values["stt_model"], "stt_model"),
         llm_model=_as_str(values["llm_model"], "llm_model"),
         frigate_url=_as_str(values["frigate_url"], "frigate_url").rstrip("/"),
+        frigate_ui_url=frigate_ui_url,
         cameras=parse_cameras(values["cameras"]),
         mqtt_host=_as_str(values["mqtt_host"], "mqtt_host"),
         mqtt_port=mqtt_port,

@@ -244,14 +244,25 @@ class Ingestor:
         self.db.record_event(event_id, camera, start_time, end_time, "ok", now)
 
         self.publisher.publish_state(
-            FALA_TOPIC, build_fala_payload(texto, h, camera, dia)
+            FALA_TOPIC,
+            build_fala_payload(
+                texto,
+                h,
+                camera,
+                dia,
+                event_id=event_id,
+                frigate_ui_url=self.config.frigate_ui_url,
+            ),
         )
         now_local = datetime.fromtimestamp(now, tz=self.config.tz)
         today = now_local.date()
         since = (today - timedelta(days=6)).isoformat()
         week_falas = self.db.falas_since(since)
         self.publisher.publish_state(
-            FALAS_SEMANA_TOPIC, build_falas_semana_payload(week_falas, today)
+            FALAS_SEMANA_TOPIC,
+            build_falas_semana_payload(
+                week_falas, today, self.config.frigate_ui_url
+            ),
         )
         self.log.info(
             "evento %s (%s) transcrito para %s %s: %s",

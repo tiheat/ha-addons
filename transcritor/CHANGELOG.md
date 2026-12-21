@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1
+- Cada fala em `transcritor/falas_semana` agora traz `id` (event_id do Frigate)
+  e `url` (`<frigate_ui_url>/explore?event_id=<id>`), permitindo linkar direto
+  para o evento no Frigate; `transcritor/fala` tambem recebeu `id` e `url`.
+- Nova opcao `frigate_ui_url` (padrao `https://frigate.home.tieuil.com.br`)
+  para configurar a URL publica da interface do Frigate usada nos links.
+
 ## 0.1.0
 - Primeira versão do add-on Transcritor: substitui o serviço antigo do nitro5
   que transcrevia eventos `speech` do Frigate e publicava sensores MQTT.

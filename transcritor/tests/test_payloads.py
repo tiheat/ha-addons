@@ -16,6 +16,7 @@ from transcritor.payloads import (
     build_resumos_payload,
     discovery_configs,
     empty_fofoca_payload,
+    frigate_event_url,
     fofoca_header,
     week_days,
 )
@@ -101,6 +102,33 @@ def test_fala_payload():
         "cam": "entrada_esquerda",
         "dia": "2026-12-21",
     }
+    assert build_fala_payload(
+        "Oi",
+        "10:20",
+        "entrada_esquerda",
+        "2026-12-21",
+        event_id="1797869961.257696-gye61s",
+        frigate_ui_url="https://frigate.home.tieuil.com.br/",
+    ) == {
+        "texto": "Oi",
+        "h": "10:20",
+        "cam": "entrada_esquerda",
+        "dia": "2026-12-21",
+        "id": "1797869961.257696-gye61s",
+        "url": (
+            "https://frigate.home.tieuil.com.br/explore"
+            "?event_id=1797869961.257696-gye61s"
+        ),
+    }
+
+
+def test_frigate_event_url_encoda_event_id():
+    assert frigate_event_url(
+        "https://frigate.home.tieuil.com.br/", "a b/c?d&e=1.2-x"
+    ) == (
+        "https://frigate.home.tieuil.com.br/explore"
+        "?event_id=a%20b%2Fc%3Fd%26e%3D1.2-x"
+    )
 
 
 def test_week_days():
@@ -120,6 +148,7 @@ def test_falas_semana_7_dias_ordenados_e_com_vazios():
     falas = [
         {
             "id": 2,
+            "event_id": "1797869961.257696-gye61s",
             "dia": "2026-12-21",
             "h": "10:00",
             "camera": "entrada_direita",
@@ -128,6 +157,7 @@ def test_falas_semana_7_dias_ordenados_e_com_vazios():
         },
         {
             "id": 1,
+            "event_id": "1797860000.000001-abc123",
             "dia": "2026-12-21",
             "h": "08:00",
             "camera": "entrada_esquerda",
@@ -136,6 +166,7 @@ def test_falas_semana_7_dias_ordenados_e_com_vazios():
         },
         {
             "id": 3,
+            "event_id": "1797850000.000002-def456",
             "dia": "2026-12-20",
             "h": "09:00",
             "camera": "entrada_esquerda",
@@ -144,6 +175,7 @@ def test_falas_semana_7_dias_ordenados_e_com_vazios():
         },
         {
             "id": 4,
+            "event_id": "1797000000.000003-fora00",
             "dia": "2026-12-14",
             "h": "09:00",
             "camera": "entrada_esquerda",
@@ -151,16 +183,66 @@ def test_falas_semana_7_dias_ordenados_e_com_vazios():
             "start_time": 10.0,
         },
     ]
-    payload = build_falas_semana_payload(falas, today)
+    payload = build_falas_semana_payload(
+        falas, today, "https://frigate.home.tieuil.com.br"
+    )
     assert list(payload["dias"]) == week_days(today)
     assert payload["total"] == 3
     assert payload["dias"]["2026-12-15"] == []
     assert payload["dias"]["2026-12-20"] == [
-        {"h": "09:00", "cam": "entrada_esquerda", "t": "ontem"}
+        {
+            "h": "09:00",
+            "cam": "entrada_esquerda",
+            "t": "ontem",
+            "id": "1797850000.000002-def456",
+            "url": (
+                "https://frigate.home.tieuil.com.br/explore"
+                "?event_id=1797850000.000002-def456"
+            ),
+        }
     ]
     assert payload["dias"]["2026-12-21"] == [
-        {"h": "08:00", "cam": "entrada_esquerda", "t": "primeira"},
-        {"h": "10:00", "cam": "entrada_direita", "t": "segunda"},
+        {
+            "h": "08:00",
+            "cam": "entrada_esquerda",
+            "t": "primeira",
+            "id": "1797860000.000001-abc123",
+            "url": (
+                "https://frigate.home.tieuil.com.br/explore"
+                "?event_id=1797860000.000001-abc123"
+            ),
+        },
+        {
+            "h": "10:00",
+            "cam": "entrada_direita",
+            "t": "segunda",
+            "id": "1797869961.257696-gye61s",
+            "url": (
+                "https://frigate.home.tieuil.com.br/explore"
+                "?event_id=1797869961.257696-gye61s"
+            ),
+        },
+    ]
+
+
+def test_falas_semana_sem_event_id_omite_id_e_url():
+    today = date(2026, 12, 21)
+    payload = build_falas_semana_payload(
+        [
+            {
+                "id": 1,
+                "dia": "2026-12-21",
+                "h": "08:00",
+                "camera": "entrada_esquerda",
+                "texto": "antiga",
+                "start_time": 100.0,
+            }
+        ],
+        today,
+        "https://frigate.home.tieuil.com.br",
+    )
+    assert payload["dias"]["2026-12-21"] == [
+        {"h": "08:00", "cam": "entrada_esquerda", "t": "antiga"}
     ]
 
 

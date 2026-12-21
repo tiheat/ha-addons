@@ -1,5 +1,5 @@
 name: Transcritor
-version: "0.1.0"
+version: "0.1.1"
 slug: transcritor
 description: >-
   Transcreve falas captadas pelo Frigate (eventos de audio speech) com o STT do
@@ -29,6 +29,8 @@ services:
 #   fofoca do dia anterior.
 # stt_use_languages: true envia languages[]=pt (gpt-transcribe); false envia
 #   language=pt (compatibilidade com mini-transcribe).
+# frigate_ui_url: URL publica da interface do Frigate, usada para montar o
+#   link do evento (explore?event_id=...) nos payloads MQTT.
 # trim_silence: extrai mp3 16k mono e remove silencios com silenceremove.
 # shadow_mode: processa Frigate/STT e grava no banco, sem conectar nem
 #   publicar no MQTT (testes locais).
@@ -38,6 +40,7 @@ options:
   stt_model: transcricao
   llm_model: falas-llm
   frigate_url: http://ccab4aaf-frigate:5000
+  frigate_ui_url: https://frigate.home.tieuil.com.br
   cameras: entrada_esquerda,entrada_direita
   mqtt_host: ""
   mqtt_port: 1883
@@ -60,6 +63,7 @@ schema:
   stt_model: str
   llm_model: str
   frigate_url: url
+  frigate_ui_url: url?
   cameras: str
   mqtt_host: str?
   mqtt_port: port

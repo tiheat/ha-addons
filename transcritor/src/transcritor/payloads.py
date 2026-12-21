@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections.abc import Iterable, Mapping, Sequence
 from datetime import date, timedelta
 from typing import Any
+from urllib.parse import quote
 
 STATUS_TOPIC = "transcritor/status"
 FALA_TOPIC = "transcritor/fala"
@@ -101,12 +102,30 @@ def week_days(today: date) -> list[str]:
     ]
 
 
-def build_fala_payload(texto: str, h: str, cam: str, dia: str) -> dict[str, Any]:
-    return {"texto": texto, "h": h, "cam": cam, "dia": dia}
+def frigate_event_url(frigate_ui_url: str, event_id: object) -> str:
+    base = frigate_ui_url.rstrip("/")
+    return f"{base}/explore?event_id={quote(str(event_id), safe='')}"
+
+
+def build_fala_payload(
+    texto: str,
+    h: str,
+    cam: str,
+    dia: str,
+    event_id: object = None,
+    frigate_ui_url: str = "",
+) -> dict[str, Any]:
+    payload: dict[str, Any] = {"texto": texto, "h": h, "cam": cam, "dia": dia}
+    if event_id is not None and str(event_id):
+        payload["id"] = str(event_id)
+        payload["url"] = frigate_event_url(frigate_ui_url, event_id)
+    return payload
 
 
 def build_falas_semana_payload(
-    falas: Iterable[Mapping[str, Any]], today: date
+    falas: Iterable[Mapping[str, Any]],
+    today: date,
+    frigate_ui_url: str = "",
 ) -> dict[str, Any]:
     """7 dias sempre presentes; cada lista ordenada por horario crescente."""
     dias: dict[str, list[dict[str, Any]]] = {day: [] for day in week_days(today)}
@@ -122,9 +141,16 @@ def build_falas_semana_payload(
     for fala in ordered:
         dia = str(fala["dia"])
         if dia in dias:
-            dias[dia].append(
-                {"h": fala["h"], "cam": fala["camera"], "t": fala["texto"]}
-            )
+            item: dict[str, Any] = {
+                "h": fala["h"],
+                "cam": fala["camera"],
+                "t": fala["texto"],
+            }
+            event_id = fala.get("event_id")
+            if event_id is not None and str(event_id):
+                item["id"] = str(event_id)
+                item["url"] = frigate_event_url(frigate_ui_url, event_id)
+            dias[dia].append(item)
     total = sum(len(items) for items in dias.values())
     return {"total": total, "dias": dias}
 

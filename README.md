@@ -36,6 +36,13 @@ Publish the image before the version bump reaches `main` (**Actions → Builder 
 the pull request branch, with *publish*), so Home Assistant never offers a version it cannot pull.
 The build on `main` skips tags that already exist.
 
+Every version that reaches `main` gets a [GitHub release](https://github.com/tiheat/ha-addons/releases)
+tagged `<folder>@<version>` (e.g. `litellm@1.113.3.4`), on the commit where it entered
+`config.yaml`, with its `CHANGELOG.md` section as notes. Versions bumped twice in one pull request
+go into the next release's notes. After the build, CI creates the releases that are missing; the
+current version of an add-on is only released once its image is on GHCR, and anything left behind
+is created on the next push.
+
 ## Development
 
 Tools and checks come from [`mise.toml`](mise.toml); CI runs the same tasks.
@@ -47,6 +54,7 @@ Tools and checks come from [`mise.toml`](mise.toml); CI runs the same tasks.
 | `mise run fmt` / `fmt:check` | formats the YAML that Home Assistant and GitHub read ([`.yamlfmt`](.yamlfmt)) / fails if one is not formatted |
 | `mise run check:version` | every changed add-on has a higher `version` and a `## <version>` entry in its `CHANGELOG.md` |
 | `mise run lint:actions` | `actionlint` on the workflows, `shellcheck` on `scripts/` |
+| `mise run release:sync` | lists the GitHub releases missing for versions on `main` (`--apply` creates them) |
 
 Docs and icons (`*.md`, `icon.png`, `logo.png`) do not count as a change: Home Assistant reads them
 from the repository, not from the image.

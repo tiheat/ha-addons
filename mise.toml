@@ -38,6 +38,10 @@ run = ["actionlint", "shellcheck --severity=warning scripts/*.sh"]
 description = "Add-on alterado precisa de version nova no config.yaml e entrada no CHANGELOG.md"
 run = "scripts/check-version.sh"
 
+[tasks."release:sync"]
+description = "Lista as releases do GitHub que faltam, uma por version que chegou na main (--apply cria; a CI roda com --apply --require-image)"
+run = "scripts/sync-releases.sh"
+
 [tasks."changed"]
 description = "Lista os add-ons alterados em relacao a BASE (origin/main)"
 run = "scripts/changed-addons.sh"

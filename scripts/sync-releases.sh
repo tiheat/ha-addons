@@ -10,6 +10,14 @@
 # As releases sao criadas em ordem cronologica, para a "Latest" do GitHub ficar
 # na mais recente.
 #
+# Limitacao do GITHUB_TOKEN: o GitHub recusa (HTTP 403 "Resource not accessible
+# by integration") a tag num commit cujos .github/workflows diferem dos da main
+# atual, porque criar essa ref exige a permissao `workflows`, que o token da CI
+# nao tem. Na CI a release sai no HEAD do push e funciona; mas uma release que
+# ficou para tras (ex.: build falhou) e so e recuperada depois de um push que
+# mudou os workflows falha. Nesse caso rode localmente, com um token do gh que
+# tenha o escopo `workflow`: mise run release:sync --apply
+#
 #   --apply          cria as releases (sem ele so lista o que seria criado)
 #   --require-image  so cria a release da version atual de um add-on se a imagem
 #                    <image>:<version> ja estiver publicada (usado na CI)
@@ -118,8 +126,12 @@ for entry in "${entries[@]}"; do
 
   echo "${tag} -> $(git rev-parse --short "$commit") $(git log -1 --format=%as "$commit")${prev:+ (anterior: ${prev})}"
   if [[ "$apply" == "true" ]]; then
-    gh release create "$tag" --target "$commit" --title "${name:-$addon} ${version}" \
-      --notes "$notes" >/dev/null
+    if ! gh release create "$tag" --target "$commit" --title "${name:-$addon} ${version}" \
+      --notes "$notes" >/dev/null; then
+      msg="${tag}: nao foi possivel criar a release. Se foi HTTP 403, o commit tem workflows diferentes dos da main e o GITHUB_TOKEN nao pode criar a tag: rode 'mise run release:sync --apply' localmente com um token do gh com escopo workflow"
+      if [[ "${GITHUB_ACTIONS:-}" == "true" ]]; then echo "::error::${msg}"; else echo "ERRO ${msg}" >&2; fi
+      exit 1
+    fi
   else
     sed 's/^/    /' <<<"$notes"
   fi

@@ -43,6 +43,11 @@ go into the next release's notes. After the build, CI creates the releases that 
 current version of an add-on is only released once its image is on GHCR, and anything left behind
 is created on the next push.
 
+CI's `GITHUB_TOKEN` cannot tag a commit whose `.github/workflows` differ from the ones on `main`
+(GitHub answers HTTP 403, *Resource not accessible by integration*). Releases on the pushed commit
+are fine, but one left behind is not recovered by CI once a later push changes the workflows: run
+`mise run release:sync --apply` locally, with a `gh` token that has the `workflow` scope.
+
 ## Development
 
 Tools and checks come from [`mise.toml`](mise.toml); CI runs the same tasks.

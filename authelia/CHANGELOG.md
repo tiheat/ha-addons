@@ -1,5 +1,10 @@
 # Changelog
 
+## 4.39.28.3
+- Versão numérica de quatro partes (`4.39.28.3`), equivalente à revisão
+  `4.39.28-3`: o Home Assistant lê sufixos `-N` como pré-release semver e
+  desabilita o botão de atualizar. O conteúdo da imagem não muda.
+
 ## 4.39.28-3
 - Imagem pronta no GHCR (`ghcr.io/tiheat/authelia`), publicada pelo CI: o Home
   Assistant baixa a imagem em vez de compilar o add-on no host.

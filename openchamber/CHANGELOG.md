@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.11.0.2
+- Versão numérica de quatro partes (`2.11.0.2`), equivalente à revisão
+  `2.11.0-2`: o Home Assistant lê sufixos `-N` como pré-release semver e
+  desabilita o botão de atualizar. O conteúdo da imagem não muda.
+
 ## 2.11.0-2
 - Serena 2.1.0 (`serena`, pelo mise) para usar como MCP de código no
   OpenCode. Os language servers que ele baixa ficam em `/data/home/.serena`.

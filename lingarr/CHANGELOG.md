@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.0.4
+- Versão numérica de quatro partes (`1.5.0.4`), equivalente à revisão
+  `1.5.0-4`: o Home Assistant lê sufixos `-N` como pré-release semver e
+  desabilita o botão de atualizar. O conteúdo da imagem não muda.
+
 ## 1.5.0-4
 - Opção `ollama_api_key` (padrão vazia): enviada ao endpoint como
   `LOCAL_AI_API_KEY`, permitindo usar um endpoint compatível com OpenAI que

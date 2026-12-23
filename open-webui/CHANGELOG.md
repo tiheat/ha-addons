@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.14.0.6
+- Versão numérica de quatro partes (`0.14.0.6`), equivalente à revisão
+  `0.14.0-6`: o Home Assistant lê sufixos `-N` como pré-release semver e
+  desabilita o botão de atualizar. O conteúdo da imagem não muda.
+
 ## 0.14.0-6
 - Dockerfile: o check `SecretsUsedInArgOrEnv` do BuildKit fica desligado.
   `WEBUI_SECRET_KEY_FILE` é o caminho do arquivo da chave, não a chave.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.11.3.1
+- Versão numérica de quatro partes (`2.11.3.1`), equivalente à revisão
+  `2.11.3-1`: o Home Assistant lê sufixos `-N` como pré-release semver e
+  desabilita o botão de atualizar. O conteúdo da imagem não muda.
+
 ## 2.11.3-1
 - Imagem pronta no GHCR (`ghcr.io/tiheat/cleanuparr`), publicada pelo CI: o Home
   Assistant baixa a imagem em vez de compilar o add-on no host.

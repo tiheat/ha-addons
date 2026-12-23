@@ -28,7 +28,9 @@ Or: **Settings → Add-ons → Add-on Store → ⋮ → Repositories** and add
 
 Home Assistant pulls each add-on as a prebuilt image from `ghcr.io/tiheat/<folder>` (amd64 and
 aarch64), built by CI from the folder's `Dockerfile`. Bump `version` in the add-on's `config.yaml`
-to make Home Assistant offer the update: it is also the image tag.
+to make Home Assistant offer the update: it is also the image tag. Use numeric versions only
+(`2.11.0.2`, not `2.11.0-2`): the Home Assistant update entity reads `-N` as a semver pre-release
+and disables the update button, even though Supervisor offers the update.
 
 Publish the image before the version bump reaches `main` (**Actions → Builder → Run workflow** on
 the pull request branch, with *publish*), so Home Assistant never offers a version it cannot pull.

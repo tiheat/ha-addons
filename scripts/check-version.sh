@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # Todo add-on cuja imagem muda (scripts/changed-addons.sh) precisa de:
-#   - version nova e maior no config.yaml: e a tag da imagem publicada, e uma
-#     tag ja publicada nunca e sobrescrita;
+#   - version nova, maior e numerica no config.yaml (x.y.z ou x.y.z.N): e a
+#     tag da imagem publicada, e uma tag ja publicada nunca e sobrescrita;
 #   - secao "## <version>" no CHANGELOG.md.
+# O sufixo "-N" (ex.: 2.11.0-2) e proibido: o HA le como pre-release semver e
+# desabilita o botao de atualizar do add-on.
 # BASE como em scripts/changed-addons.sh.
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
@@ -30,6 +32,10 @@ fi
 for addon in $addons; do
   config="${addon}/config.yaml"
   new=$(yq -r '.version' "$config")
+
+  if [[ ! "$new" =~ ^[0-9]+(\.[0-9]+)*$ ]]; then
+    fail "$config" "version ${new} precisa ser numerica (x.y.z ou x.y.z.N): sufixo '-N' e lido pelo HA como pre-release semver e desabilita a atualizacao"
+  fi
 
   if old=$(git show "${base}:${config}" 2>/dev/null | yq -r '.version'); then
     if [[ "$new" == "$old" ]]; then

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.26.3.2
+- Versão numérica de quatro partes (`0.26.3.2`), equivalente à revisão
+  `0.26.3-2`: o Home Assistant lê sufixos `-N` como pré-release semver e
+  desabilita o botão de atualizar. O conteúdo da imagem não muda.
+
 ## 0.26.3-2
 - Imagem pronta no GHCR (`ghcr.io/tiheat/yamtrack`), publicada pelo CI: o Home
   Assistant baixa a imagem em vez de compilar o add-on no host.

@@ -1,5 +1,5 @@
 name: OpenChamber
-version: "2.11.0-2"
+version: "2.11.0.2"
 slug: openchamber
 description: >-
   OpenChamber (interface web do OpenCode) sempre ligado no Home Assistant,

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.113.3.3
+- Versão numérica de quatro partes (`1.113.3.3`), equivalente à revisão
+  `1.113.3-3`: o Home Assistant lê sufixos `-N` como pré-release semver e
+  desabilita o botão de atualizar. O conteúdo da imagem não muda.
+
 ## 1.113.3-3
 - Imagem pronta no GHCR (`ghcr.io/tiheat/litellm`), publicada pelo CI: o Home
   Assistant baixa a imagem em vez de compilar o add-on no host.

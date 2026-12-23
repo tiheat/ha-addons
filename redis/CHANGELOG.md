@@ -1,5 +1,10 @@
 # Changelog
 
+## 8.12.2.3
+- Versão numérica de quatro partes (`8.12.2.3`), equivalente à revisão
+  `8.12.2-3`: o Home Assistant lê sufixos `-N` como pré-release semver e
+  desabilita o botão de atualizar. O conteúdo da imagem não muda.
+
 ## 8.12.2-3
 - Imagem pronta no GHCR (`ghcr.io/tiheat/redis`), publicada pelo CI: o Home
   Assistant baixa a imagem em vez de compilar o add-on no host.

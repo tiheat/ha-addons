@@ -2,7 +2,8 @@ name: Builder
 
 # PR: compila os add-ons alterados para amd64 e aarch64, sem publicar.
 # Push na main: compila e publica no GHCR os add-ons alterados que ja tem
-#   `image` no config.yaml. Uma tag que ja existe nunca e sobrescrita.
+#   `image` no config.yaml. Uma tag que ja existe nunca e sobrescrita. Depois
+#   cria as releases do GitHub (<pasta>@<version>) das versions novas.
 # Manual: compila um add-on e, se pedido, publica mesmo sem `image` (para
 #   testar a publicacao antes de apontar o config.yaml para a imagem).
 
@@ -84,3 +85,32 @@ jobs:
       addon: ${{ matrix.addon }}
       publish: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish) }}
       require-image: ${{ github.event_name != 'workflow_dispatch' }}
+
+  # Release no GitHub para cada version nova que chegou na main
+  # (scripts/sync-releases.sh). Roda mesmo se o build de algum add-on falhou: a
+  # release da version atual so sai com a imagem publicada, e o que ficar para
+  # tras e criado na proxima execucao.
+  release:
+    name: GitHub releases
+    needs: [init, build]
+    if: >-
+      ${{ !cancelled() && github.event_name == 'push' && needs.init.result == 'success' }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install tools (mise.toml)
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+
+      - name: Create missing releases
+        run: mise run release:sync --apply --require-image
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          REF: HEAD

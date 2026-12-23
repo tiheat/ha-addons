@@ -165,6 +165,12 @@ em 2026-12-23, segredo vence por volta de 2027-03-23). Escopos: `offline_access`
 analytics e logs só leitura (`analytics`, `account-analytics`, `logs`,
 `zone-observability`).
 
+Em uso: `sentry` → `https://mcp.sentry.dev/mcp` (sentry.io; cliente registrado
+em 2026-12-23, segredo vence por volta de 2027-03-23). Escopos: todos os 9
+que o servidor oferece (`org:read`, `project:write`, `team:write`,
+`event:write`, `alerts:write`, `dashboard:read`/`write`,
+`saved_query:read`/`write`).
+
 ## Ollama no nitro5
 
 O firewall do nitro5 (regra `ollama-lan`) só libera o IP do Home Assistant;

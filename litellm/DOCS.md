@@ -29,6 +29,7 @@ Assistant (o add-on para durante o backup para o banco sair consistente):
 | `public_url` | Endereço público do LiteLLM (ex.: `https://litellm.home.tieuil.com.br`). Necessário para o SSO. |
 | `sso_issuer` | Endereço do provedor OIDC (ex.: `https://auth.home.tieuil.com.br`). |
 | `sso_client_id` / `sso_client_secret` | Cliente cadastrado no provedor. Com `sso_client_id` vazio, o SSO fica desligado. |
+| `mcp_trusted_redirect_origins` | Hosts de clientes web que podem receber o retorno do OAuth dos servidores MCP (ex.: `openchamber.home.tieuil.com.br`, ou `*.home.tieuil.com.br`). Localhost e o `public_url` já são aceitos. Só HTTPS. |
 
 Modelos e chaves dos provedores não ficam nas opções: são cadastrados na
 interface e guardados no banco (as chaves criptografadas com a `salt_key`).
@@ -96,6 +97,56 @@ A versão gratuita do LiteLLM cria no máximo 5 usuários pelo SSO.
   }
 }
 ```
+
+## Servidores MCP com conta por usuário
+
+Padrão para MCP remotos com OAuth próprio (Cloudflare e afins): cada cliente
+autentica com a própria conta no serviço e o LiteLLM só controla o acesso e
+registra quem usou o quê. O token do serviço não fica guardado no LiteLLM.
+
+Cadastre o servidor (UI em **MCP Servers** ou `POST`/`PUT /v1/mcp/server` com a
+master key) com:
+
+- `url`: endpoint oficial do MCP; `transport`: `http`
+- `auth_type`: `oauth_delegate`
+- `dcr_bridge`: `true`
+- `credentials.client_id` / `credentials.client_secret`: um cliente OAuth
+  registrado no serviço com o redirect `<public_url>/callback`. Se o serviço
+  aceitar registro dinâmico, faça `POST <issuer>/register` com
+  `{"redirect_uris": ["<public_url>/callback"], "grant_types":
+  ["authorization_code","refresh_token"], "token_endpoint_auth_method":
+  "client_secret_post"}`.
+
+Sem esse cliente, o LiteLLM repassa o registro de cada cliente direto ao
+serviço (modo "relay"). Aí o login no LiteLLM é pulado e o serviço devolve o
+`iss` dele ao cliente, que recusa com "Issuer mismatch (RFC 9207)". Com o
+cliente compartilhado, a volta passa pelo `/callback` do LiteLLM. O segredo
+de um registro dinâmico pode vencer (o da Cloudflare dura ~90 dias); quando
+vencer, registre de novo e atualize o servidor.
+
+Fluxo: o cliente conecta em `<public_url>/<servidor>/mcp`, recebe 401 e abre o
+navegador. A pessoa entra no LiteLLM (SSO), depois no serviço, escolhe a conta
+e autoriza. O cliente guarda uma credencial que junta as duas identidades.
+Precisa de `public_url` preenchido e de login no navegador. Cada pessoa usa
+um usuário do LiteLLM, e cada cliente pode conectar uma conta diferente.
+
+No OpenCode, sem `headers` (a chave virtual não vai junto):
+
+```json
+"cloudflare": {
+  "type": "remote",
+  "url": "https://<public_url>/cloudflare/mcp"
+}
+```
+
+Depois autentique: `opencode mcp auth cloudflare` na CLI, ou o botão de
+conectar o MCP no OpenChamber. O OpenChamber recebe o retorno do OAuth no
+próprio endereço web (`https://<openchamber>/api/mcp/oauth/<servidor>/callback`),
+então o host dele precisa estar em `mcp_trusted_redirect_origins`; sem isso o
+LiteLLM responde "redirect_uri origin ... does not match the proxy origin".
+
+Em uso: `cloudflare` → `https://mcp.cloudflare.com/mcp` (cliente registrado
+em 2026-12-23, segredo vence por volta de 2027-03-23).
 
 ## Ollama no nitro5
 

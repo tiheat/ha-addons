@@ -1,5 +1,5 @@
 name: LiteLLM
-version: "1.113.3.3"
+version: "1.113.3.4"
 slug: litellm
 description: >-
   Gateway de IA: uma API unica compativel com OpenAI na frente de varios
@@ -42,12 +42,17 @@ watchdog: http://[HOST]:[PORT:4000]/health/liveliness
 #   A versao gratuita do LiteLLM aceita ate 5 usuarios por SSO.
 #   public_url e sso_issuer nao tem valor padrao: o Supervisor recusa string
 #   vazia em campo do tipo url.
+# mcp_trusted_redirect_origins: hosts (ex.: openchamber.example.com, ou
+#   *.example.com para qualquer subdominio) de clientes web que podem receber
+#   o retorno do OAuth dos servidores MCP. Localhost e o proprio public_url ja
+#   sao aceitos. So HTTPS.
 options:
   master_key: ""
   ui_username: ""
   ui_password: ""
   sso_client_id: ""
   sso_client_secret: ""
+  mcp_trusted_redirect_origins: []
 schema:
   master_key: password?
   ui_username: str?
@@ -56,3 +61,5 @@ schema:
   sso_issuer: url?
   sso_client_id: str?
   sso_client_secret: password?
+  mcp_trusted_redirect_origins:
+    - str

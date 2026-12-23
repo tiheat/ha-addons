@@ -74,6 +74,15 @@ elif [ -n "$PUBLIC_URL" ]; then
   export PROXY_BASE_URL=${PUBLIC_URL%/}
 fi
 
+# --- MCP OAuth -----------------------------------------------------------------
+# Web clients on other hosts (e.g. OpenChamber) that may receive the OAuth
+# redirect of an MCP server; LiteLLM reads the list only from the environment.
+MCP_TRUSTED_REDIRECT_ORIGINS=$(python -c 'import json,sys; print(",".join(o.strip() for o in json.load(open(sys.argv[1])).get("mcp_trusted_redirect_origins") or [] if o.strip()))' "$OPTIONS")
+if [ -n "$MCP_TRUSTED_REDIRECT_ORIGINS" ]; then
+  export MCP_TRUSTED_REDIRECT_ORIGINS
+  echo "[litellm] MCP OAuth redirect origins: $MCP_TRUSTED_REDIRECT_ORIGINS"
+fi
+
 # --- Postgres -----------------------------------------------------------------
 if [ -s "$PGDATA/PG_VERSION" ] && [ "$(cat "$PGDATA/PG_VERSION")" != "$PG_MAJOR" ]; then
   echo "[litellm] database in $PGDATA is Postgres $(cat "$PGDATA/PG_VERSION"), this image runs $PG_MAJOR; see DOCS.md" >&2

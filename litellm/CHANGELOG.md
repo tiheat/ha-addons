@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.113.3.4
+- Opção `mcp_trusted_redirect_origins`: hosts de clientes web (ex.: o
+  OpenChamber) que podem receber o retorno do OAuth dos servidores MCP
+  (`MCP_TRUSTED_REDIRECT_ORIGINS` do LiteLLM).
+- DOCS: padrão para servidores MCP com conta por usuário (`oauth_delegate` +
+  DCR bridge), com o exemplo da Cloudflare.
+
 ## 1.113.3.3
 - Versão numérica de quatro partes (`1.113.3.3`), equivalente à revisão
   `1.113.3-3`: o Home Assistant lê sufixos `-N` como pré-release semver e

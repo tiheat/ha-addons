@@ -116,6 +116,9 @@ master key) com:
   `{"redirect_uris": ["<public_url>/callback"], "grant_types":
   ["authorization_code","refresh_token"], "token_endpoint_auth_method":
   "client_secret_post"}`.
+- `credentials.scopes`: só os escopos que vai usar. O `PUT` troca o bloco
+  `credentials` inteiro, então mande `client_id`, `client_secret` e `scopes`
+  juntos.
 
 Sem esse cliente, o LiteLLM repassa o registro de cada cliente direto ao
 serviço (modo "relay"). Aí o login no LiteLLM é pulado e o serviço devolve o
@@ -123,6 +126,15 @@ serviço (modo "relay"). Aí o login no LiteLLM é pulado e o serviço devolve o
 cliente compartilhado, a volta passa pelo `/callback` do LiteLLM. O segredo
 de um registro dinâmico pode vencer (o da Cloudflare dura ~90 dias); quando
 vencer, registre de novo e atualize o servidor.
+
+Limite os escopos. A lista de escopos concedidos vai cifrada dentro da
+credencial que o cliente manda no `Authorization` de cada chamada; o LiteLLM
+recusa credenciais acima de 12 KB ("the upstream token is too large to seal")
+e o Nginx Proxy Manager recusa linhas de cabeçalho acima de 8 KB. Na
+Cloudflare, aprovar todos os 405 escopos (~8 KB de lista) estoura os dois;
+fique por volta de 150 escopos no máximo. Os clientes que não pedem escopo
+(OpenCode, OpenChamber) recebem os de `credentials.scopes`; na tela de
+consentimento do serviço, não acrescente outros.
 
 Fluxo: o cliente conecta em `<public_url>/<servidor>/mcp`, recebe 401 e abre o
 navegador. A pessoa entra no LiteLLM (SSO), depois no serviço, escolhe a conta
@@ -146,7 +158,18 @@ então o host dele precisa estar em `mcp_trusted_redirect_origins`; sem isso o
 LiteLLM responde "redirect_uri origin ... does not match the proxy origin".
 
 Em uso: `cloudflare` → `https://mcp.cloudflare.com/mcp` (cliente registrado
-em 2026-12-23, segredo vence por volta de 2027-03-23).
+em 2026-12-23, segredo vence por volta de 2027-03-23). Escopos: `offline_access`,
+`user:read`, `account:read`; DNS e zonas com leitura e escrita (`dns`, `zone`,
+`zone-settings`, `zone-dns-settings`, `ssl-and-certificates`, `cache`,
+`cache-settings`, `page-rules`, `transform-rules`, `zone-transform-rules`);
+analytics e logs só leitura (`analytics`, `account-analytics`, `logs`,
+`zone-observability`).
+
+Em uso: `sentry` → `https://mcp.sentry.dev/mcp` (sentry.io; cliente registrado
+em 2026-12-23, segredo vence por volta de 2027-03-23). Escopos: todos os 9
+que o servidor oferece (`org:read`, `project:write`, `team:write`,
+`event:write`, `alerts:write`, `dashboard:read`/`write`,
+`saved_query:read`/`write`).
 
 ## Ollama no nitro5
 

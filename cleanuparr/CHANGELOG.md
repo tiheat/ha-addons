@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.11.5
+- Cleanuparr 2.11.5 (era 2.11.3).
+
 ## 2.11.3.1
 - Versão numérica de quatro partes (`2.11.3.1`), equivalente à revisão
   `2.11.3-1`: o Home Assistant lê sufixos `-N` como pré-release semver e

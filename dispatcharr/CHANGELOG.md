@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.3.0
+- Dispatcharr 0.35.1 (era 0.34.1).
+
 ## 1.2.3
 - Imagem pronta no GHCR (`ghcr.io/tiheat/dispatcharr`), publicada pelo CI: o Home
   Assistant baixa a imagem em vez de compilar o add-on no host.

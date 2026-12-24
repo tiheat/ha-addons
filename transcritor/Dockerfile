@@ -11,7 +11,7 @@ RUN apt-get update \
  && rm -rf /var/lib/apt/lists/*
 
 # mise em versao fixa (o instalador confere o checksum do binario).
-ARG MISE_VERSION=v2026.12.11
+ARG MISE_VERSION=v2026.12.16
 RUN curl -fsSL https://mise.run \
       | MISE_VERSION="$MISE_VERSION" MISE_INSTALL_PATH=/usr/local/bin/mise sh \
  && mise --version

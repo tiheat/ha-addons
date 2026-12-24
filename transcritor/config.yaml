@@ -1,5 +1,5 @@
 name: Transcritor
-version: "0.1.1"
+version: "0.1.2"
 slug: transcritor
 description: >-
   Transcreve falas captadas pelo Frigate (eventos de audio speech) com o STT do

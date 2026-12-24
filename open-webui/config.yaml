@@ -1,5 +1,5 @@
 name: Open WebUI
-version: "0.14.0.6"
+version: "0.14.3"
 slug: open-webui
 description: >-
   Chat no navegador para os modelos do LiteLLM, com geracao de imagens pelo

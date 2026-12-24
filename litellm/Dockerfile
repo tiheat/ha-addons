@@ -1,4 +1,4 @@
-FROM ghcr.io/berriai/litellm:v1.113.3
+FROM ghcr.io/berriai/litellm:v1.115.0
 
 # Postgres roda dentro do proprio container, em vez do segundo container do
 # docker-compose oficial: e o banco que guarda chaves virtuais, modelos

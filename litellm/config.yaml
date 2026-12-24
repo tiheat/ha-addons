@@ -1,5 +1,5 @@
 name: LiteLLM
-version: "1.113.3.6"
+version: "1.115.0"
 slug: litellm
 description: >-
   Gateway de IA: uma API unica compativel com OpenAI na frente de varios

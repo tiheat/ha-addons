@@ -1,4 +1,4 @@
-FROM ghcr.io/cleanuparr/cleanuparr:2.11.3
+FROM ghcr.io/cleanuparr/cleanuparr:2.11.5
 
 # Roda como root (PUID/PGID 0): os downloads do qBittorrent em /media pertencem
 # ao root, e com outro usuario a limpeza de orfaos nao consegue apagar os

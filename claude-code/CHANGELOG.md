@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.357
+- Claude Code 2.1.357 (era 2.1.314).
+- CLI `ha` 6.2.0 (era 5.6.0) e base `alpine:3.25` (era 3.22).
+
 ## 2.1.314.6
 - Imagem pronta no GHCR (`ghcr.io/tiheat/claude-code`), publicada pelo CI: o Home
   Assistant baixa a imagem em vez de compilar o add-on no host.

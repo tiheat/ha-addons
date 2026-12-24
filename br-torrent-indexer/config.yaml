@@ -1,5 +1,5 @@
 name: "Torrent Indexer"
-version: "1.0.4"
+version: "1.0.5"
 slug: "torrent_indexer"
 description: "felipemarinho97/torrent-indexer with bundled Redis"
 url: "https://github.com/felipemarinho97/torrent-indexer"

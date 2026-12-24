@@ -1,4 +1,4 @@
-FROM alpine:3.22
+FROM alpine:3.25
 
 # mkvtoolnix: mkvmerge (le as faixas) e mkvpropedit (edita o cabecalho sem remux).
 RUN apk add --no-cache python3 mkvtoolnix tzdata

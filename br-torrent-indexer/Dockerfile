@@ -1,7 +1,7 @@
 # Builds felipemarinho97/torrent-indexer from source (same as its own Dockerfile)
 # and adds Redis into the same image/container so it can run as a single
 # Home Assistant add-on, instead of the two containers in the compose file.
-FROM golang:1.24 AS builder
+FROM golang:1.27 AS builder
 
 WORKDIR /go/src/app
 # Changes whenever the branch gets a new commit, so Docker does not reuse a

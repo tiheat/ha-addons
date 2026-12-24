@@ -8,7 +8,7 @@ The compose file runs two containers: `torrent-indexer` and `redis`. A Home
 Assistant add-on is a single container, so this Dockerfile:
 
 1. Rebuilds `torrent-indexer` from its own source (same multi-stage build
-   the project itself uses: `golang:1.24` builder → `alpine:latest` runtime),
+   the project itself uses, with a newer `golang:1.27` builder → Alpine runtime),
    instead of just reusing the published image, so Redis can be added into
    the same final image.
 2. Installs `redis-server` in that Alpine runtime stage.

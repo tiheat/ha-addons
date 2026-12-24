@@ -87,6 +87,9 @@ fi
 # proxy process has this flag; LiteLLM ignores it in config.yaml or the database.
 if [ "$(option mcp_stdio)" = "True" ]; then
   export LITELLM_ENABLE_MCP_STDIO=true
+  # LiteLLM only runs allowlisted stdio commands (npx, uvx, python...), matched
+  # by basename; add the binaries bundled in the image.
+  export LITELLM_MCP_STDIO_EXTRA_COMMANDS="play-console-mcp${LITELLM_MCP_STDIO_EXTRA_COMMANDS:+,$LITELLM_MCP_STDIO_EXTRA_COMMANDS}"
   echo "[litellm] stdio MCP servers enabled"
 fi
 

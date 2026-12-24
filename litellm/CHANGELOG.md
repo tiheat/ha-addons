@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.113.3.6
+- Com `mcp_stdio` ligado, o `play-console-mcp` entra na lista de comandos stdio
+  permitidos do LiteLLM (`LITELLM_MCP_STDIO_EXTRA_COMMANDS`). Sem isso o
+  cadastro do servidor falhava com "not in the allowed commands list".
+
 ## 1.113.3.5
 - Inclui o `play-console-mcp` 0.8.1 (MCP do Google Play Console, stdio) em
   `/usr/local/bin/play-console-mcp`, com o SHA256 da release conferido no build.

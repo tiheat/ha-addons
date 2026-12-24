@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.3
+- Base `alpine:3.25` (era 3.22).
+
 ## 0.2.2
 - Imagem pronta no GHCR (`ghcr.io/tiheat/tagarr`), publicada pelo CI: o Home
   Assistant baixa a imagem em vez de compilar o add-on no host.

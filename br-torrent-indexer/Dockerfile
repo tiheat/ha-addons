@@ -1,13 +1,13 @@
 # Builds felipemarinho97/torrent-indexer from source (same as its own Dockerfile)
 # and adds Redis into the same image/container so it can run as a single
 # Home Assistant add-on, instead of the two containers in the compose file.
-FROM golang:1.24 AS builder
+FROM golang:1.27 AS builder
 
 WORKDIR /go/src/app
-# Changes whenever the branch gets a new commit, so Docker does not reuse a
-# cached clone of an older revision on rebuild.
-ADD https://api.github.com/repos/tiheat/torrent-indexer/git/refs/heads/feature/fix-broken-br-indexers /tmp/branch-ref.json
-RUN git clone --depth 1 --branch feature/fix-broken-br-indexers https://github.com/tiheat/torrent-indexer.git .
+# Git source: BuildKit resolves the branch to its current commit on every
+# build (via git, not the rate-limited GitHub REST API) and keys the cache on
+# that commit, so a new commit on the branch is never served from a stale cache.
+ADD https://github.com/tiheat/torrent-indexer.git#feature/fix-broken-br-indexers .
 
 RUN go get -d -v ./...
 RUN go install -v ./...

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.2
+- mise v2026.12.16 na imagem (era v2026.12.11).
+
 ## 0.1.1
 - Cada fala em `transcritor/falas_semana` agora traz `id` (event_id do Frigate)
   e `url` (`<frigate_ui_url>/explore?event_id=<id>`), permitindo linkar direto

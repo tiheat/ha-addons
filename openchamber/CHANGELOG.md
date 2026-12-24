@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.12.0
+- OpenChamber 2.12.0 (era 2.11.0).
+- Claude Code 2.1.357, Bun 1.5.0, CLI `ha` 6.2.0, hadolint 2.17.0 e mise
+  v2026.12.16.
+
 ## 2.11.0.2
 - Versão numérica de quatro partes (`2.11.0.2`), equivalente à revisão
   `2.11.0-2`: o Home Assistant lê sufixos `-N` como pré-release semver e

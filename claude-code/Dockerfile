@@ -1,9 +1,9 @@
-FROM alpine:3.22 AS hostname
+FROM alpine:3.25 AS hostname
 RUN apk add --no-cache gcc musl-dev
 COPY hostname/hostname.c /src/
 RUN gcc -shared -fPIC -O2 -o /libhostname.so /src/hostname.c
 
-FROM alpine:3.22
+FROM alpine:3.25
 
 # bash e curl sao os requisitos documentados do instalador no Alpine;
 # libgcc/libstdc++ cobrem o runtime C++ do binario musl. su-exec derruba os
@@ -17,7 +17,7 @@ RUN apk add --no-cache \
 # Versao fixa do Claude Code: atualize trocando o ARG e a `version` do
 # config.yaml. O instalador oficial baixa o binario e confere o checksum; o
 # binario vai para /usr/local/bin e o auto-update fica desligado.
-ARG CLAUDE_CODE_VERSION=2.1.314
+ARG CLAUDE_CODE_VERSION=2.1.357
 RUN HOME=/tmp/claude-install bash -c \
       'curl -fsSL https://claude.ai/install.sh | bash -s "$0"' "$CLAUDE_CODE_VERSION" \
  && install -m 0755 "$(readlink -f /tmp/claude-install/.local/bin/claude)" /usr/local/bin/claude \
@@ -25,7 +25,7 @@ RUN HOME=/tmp/claude-install bash -c \
  && /usr/local/bin/claude --version
 
 # CLI `ha` do Supervisor (so funciona no modo livre, que recebe o token).
-ARG HA_CLI_VERSION=5.6.0
+ARG HA_CLI_VERSION=6.2.0
 RUN case "$(apk --print-arch)" in \
       x86_64) arch=amd64 ;; aarch64) arch=aarch64 ;; *) exit 1 ;; \
     esac \

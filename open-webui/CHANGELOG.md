@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.14.3
+- Open WebUI v0.14.3 (era v0.14.0).
+
 ## 0.14.0.6
 - Versão numérica de quatro partes (`0.14.0.6`), equivalente à revisão
   `0.14.0-6`: o Home Assistant lê sufixos `-N` como pré-release semver e

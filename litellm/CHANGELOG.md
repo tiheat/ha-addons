@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.115.0
+- LiteLLM v1.115.0 (era v1.113.3).
+
 ## 1.113.3.6
 - Com `mcp_stdio` ligado, o `play-console-mcp` entra na lista de comandos stdio
   permitidos do LiteLLM (`LITELLM_MCP_STDIO_EXTRA_COMMANDS`). Sem isso o

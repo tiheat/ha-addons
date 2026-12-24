@@ -29,6 +29,7 @@ Assistant (o add-on para durante o backup para o banco sair consistente):
 | `public_url` | Endereço público do LiteLLM (ex.: `https://litellm.home.tieuil.com.br`). Necessário para o SSO. |
 | `sso_issuer` | Endereço do provedor OIDC (ex.: `https://auth.home.tieuil.com.br`). |
 | `sso_client_id` / `sso_client_secret` | Cliente cadastrado no provedor. Com `sso_client_id` vazio, o SSO fica desligado. |
+| `mcp_stdio` | Deixa o LiteLLM rodar servidores MCP stdio (ex.: o `play-console-mcp` da imagem). Desligado por padrão. |
 | `mcp_trusted_redirect_origins` | Hosts de clientes web que podem receber o retorno do OAuth dos servidores MCP (ex.: `openchamber.home.tieuil.com.br`, ou `*.home.tieuil.com.br`). Localhost e o `public_url` já são aceitos. Só HTTPS. |
 
 Modelos e chaves dos provedores não ficam nas opções: são cadastrados na
@@ -170,6 +171,46 @@ em 2026-12-23, segredo vence por volta de 2027-03-23). Escopos: todos os 9
 que o servidor oferece (`org:read`, `project:write`, `team:write`,
 `event:write`, `alerts:write`, `dashboard:read`/`write`,
 `saved_query:read`/`write`).
+
+## MCP com conta compartilhada (Play Console)
+
+Quando o serviço não tem OAuth por usuário, o servidor MCP usa uma credencial
+só (a sua) e o LiteLLM controla quem chega nele. O servidor fica sem
+`allow_all_keys`, e só os times ou chaves que você liberar enxergam as
+ferramentas.
+
+O Google Play Console não tem MCP oficial. A imagem traz o
+[`play-console-mcp`](https://github.com/OrellBuehler/play-console-mcp)
+(`/usr/local/bin/play-console-mcp`), que roda como stdio dentro do add-on:
+
+1. Ligue `mcp_stdio` e reinicie.
+2. No Google Cloud, habilite a Google Play Android Developer API e a Google
+   Play Developer Reporting API, crie uma conta de serviço e baixe a chave
+   JSON. No Play Console, em **Users and permissions**, convide o e-mail da
+   conta de serviço com as permissões das ferramentas que vai usar.
+3. Salve a chave em `/addon_configs/08ac8ee6_litellm/play-console/service-account.json`
+   (`/config/play-console/service-account.json` dentro do add-on).
+4. Cadastre o servidor `play_console` (transport `stdio`, command
+   `/usr/local/bin/play-console-mcp`) com `env`:
+   `GOOGLE_SERVICE_ACCOUNT_KEY_PATH=/config/play-console/service-account.json`,
+   `GOOGLE_PLAY_PACKAGE_NAME=<pacote>` e, para escrita,
+   `GOOGLE_PLAY_ALLOW_WRITES=true`. `GOOGLE_PLAY_ALLOW_DESTRUCTIVE` (uploads,
+   reembolsos, exclusões, usuários) fica desligado.
+5. Crie um time (ex.: `play-console`) com permissão só para esse servidor e
+   coloque nele as chaves que podem usar.
+
+No OpenCode, a chave do time vai no header:
+
+```json
+"play_console": {
+  "type": "remote",
+  "url": "https://<public_url>/play_console/mcp",
+  "headers": { "x-litellm-api-key": "Bearer {file:~/.config/opencode/secrets/<chave>}" }
+}
+```
+
+Em uso: `play_console` com o pacote `com.tiago.lume`, leitura e escrita, time
+`play-console`.
 
 ## Ollama no nitro5
 

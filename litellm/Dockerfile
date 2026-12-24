@@ -18,6 +18,29 @@ ENV TZ=America/Bahia \
     LITELLM_TELEMETRY=False \
     STORE_MODEL_IN_DB=True
 
+# MCP do Google Play Console (stdio), rodado pelo proprio LiteLLM quando a
+# opcao mcp_stdio esta ligada. Binario estatico da release, conferido pelo
+# SHA256SUMS publicado com ela.
+ARG TARGETARCH
+ARG PLAY_CONSOLE_MCP_VERSION=0.8.1
+RUN python - <<'PY'
+import hashlib, os, urllib.request
+arch = {"amd64": "x64", "arm64": "arm64"}[os.environ["TARGETARCH"]]
+version = os.environ["PLAY_CONSOLE_MCP_VERSION"]
+sha256 = {
+    "x64": "e3f9f3c21cc798d1fedf070204e354b290ae98f795831837a565bd69669c1b19",
+    "arm64": "714843ed8cf850949960c137db505d2ca6a08cffd334bdc9be5fd31209217df0",
+}[arch]
+url = f"https://github.com/OrellBuehler/play-console-mcp/releases/download/v{version}/play-console-mcp-linux-{arch}"
+data = urllib.request.urlopen(url, timeout=120).read()
+if hashlib.sha256(data).hexdigest() != sha256:
+    raise SystemExit(f"checksum mismatch for {url}")
+dest = "/usr/local/bin/play-console-mcp"
+with open(dest, "wb") as f:
+    f.write(data)
+os.chmod(dest, 0o755)
+PY
+
 COPY run.sh litellm.yaml /
 RUN chmod +x /run.sh
 

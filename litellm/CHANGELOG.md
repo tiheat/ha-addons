@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.113.3.5
+- Inclui o `play-console-mcp` 0.8.1 (MCP do Google Play Console, stdio) em
+  `/usr/local/bin/play-console-mcp`, com o SHA256 da release conferido no build.
+- Opção `mcp_stdio`: liga `LITELLM_ENABLE_MCP_STDIO` para o LiteLLM rodar
+  servidores MCP stdio. Desligada por padrão.
+- `/config` mapeado (`/addon_configs/<add-on>` no host) para arquivos lidos
+  pelos servidores MCP, como a chave da conta de serviço do Play Console.
+
 ## 1.113.3.4
 - Opção `mcp_trusted_redirect_origins`: hosts de clientes web (ex.: o
   OpenChamber) que podem receber o retorno do OAuth dos servidores MCP

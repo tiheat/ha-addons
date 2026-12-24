@@ -83,6 +83,13 @@ if [ -n "$MCP_TRUSTED_REDIRECT_ORIGINS" ]; then
   echo "[litellm] MCP OAuth redirect origins: $MCP_TRUSTED_REDIRECT_ORIGINS"
 fi
 
+# stdio MCP servers (e.g. the bundled play-console-mcp) only start when the
+# proxy process has this flag; LiteLLM ignores it in config.yaml or the database.
+if [ "$(option mcp_stdio)" = "True" ]; then
+  export LITELLM_ENABLE_MCP_STDIO=true
+  echo "[litellm] stdio MCP servers enabled"
+fi
+
 # --- Postgres -----------------------------------------------------------------
 if [ -s "$PGDATA/PG_VERSION" ] && [ "$(cat "$PGDATA/PG_VERSION")" != "$PG_MAJOR" ]; then
   echo "[litellm] database in $PGDATA is Postgres $(cat "$PGDATA/PG_VERSION"), this image runs $PG_MAJOR; see DOCS.md" >&2

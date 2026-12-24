@@ -1,5 +1,5 @@
 name: LiteLLM
-version: "1.113.3.4"
+version: "1.113.3.5"
 slug: litellm
 description: >-
   Gateway de IA: uma API unica compativel com OpenAI na frente de varios
@@ -13,6 +13,12 @@ arch:
   - aarch64
 init: false
 startup: application
+
+# /config (= /addon_configs/08ac8ee6_litellm no host): arquivos que os
+# servidores MCP stdio leem, como a chave da conta de servico do Play Console.
+map:
+  - addon_config:rw
+
 boot: auto
 
 # O Postgres embutido guarda os dados em /data/postgres; com backup "cold" o
@@ -46,6 +52,8 @@ watchdog: http://[HOST]:[PORT:4000]/health/liveliness
 #   *.example.com para qualquer subdominio) de clientes web que podem receber
 #   o retorno do OAuth dos servidores MCP. Localhost e o proprio public_url ja
 #   sao aceitos. So HTTPS.
+# mcp_stdio: deixa o LiteLLM rodar servidores MCP stdio (ex.: o
+#   play-console-mcp incluido na imagem). Desligado por padrao.
 options:
   master_key: ""
   ui_username: ""
@@ -53,6 +61,7 @@ options:
   sso_client_id: ""
   sso_client_secret: ""
   mcp_trusted_redirect_origins: []
+  mcp_stdio: false
 schema:
   master_key: password?
   ui_username: str?
@@ -63,3 +72,4 @@ schema:
   sso_client_secret: password?
   mcp_trusted_redirect_origins:
     - str
+  mcp_stdio: bool?

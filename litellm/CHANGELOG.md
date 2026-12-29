@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.115.0.1
+- O login do GitHub Copilot fica em `/data/github_copilot`
+  (`GITHUB_COPILOT_TOKEN_DIR`). Antes ficava dentro do container e se perdia a
+  cada atualização do add-on.
+
 ## 1.115.0
 - LiteLLM v1.115.0 (era v1.113.3).
 

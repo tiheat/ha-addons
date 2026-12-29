@@ -19,6 +19,7 @@ Assistant (o add-on para durante o backup para o banco sair consistente):
 | `/data/postgres` | Banco Postgres 17 (chaves virtuais, modelos da interface, gastos) |
 | `/data/master_key` | Master key gerada automaticamente (só se `master_key` estiver vazia) |
 | `/data/salt_key` | Chave que criptografa as credenciais salvas no banco. Não apague: sem ela as credenciais cadastradas pela interface ficam ilegíveis |
+| `/data/github_copilot` | Login do GitHub Copilot (token de acesso) |
 
 ## Opções
 
